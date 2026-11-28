@@ -8,8 +8,8 @@ dynamic = ["version"]
 description = "Random and dynamical hypergraph computation: higher-order contagion, synchronization, random walks, null models and early-warning signals."
 readme = "README.md"
 requires-python = ">=3.10"
-# TODO(authors): choose an OSI-approved license (e.g. "MIT" or "BSD-3-Clause"),
-# add a LICENSE file, and set:  license = "MIT"  /  license-files = ["LICENSE"]
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [
   { name = "Quoc Chuong Nguyen" },
   { name = "Trung Kien Le" },
@@ -54,7 +54,7 @@ path = "HyperRD/_version.py"
 packages = ["HyperRD"]
 
 [tool.hatch.build.targets.sdist]
-include = ["HyperRD", "tests", "README.md", "CITATION.cff", "CHANGELOG.md"]
+include = ["HyperRD", "tests", "README.md", "CITATION.cff", "CHANGELOG.md", "LICENSE"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

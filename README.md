@@ -83,4 +83,4 @@ See `CITATION.cff`. If you use HyperRD, please cite:
 
 ## License
 
-**TODO (authors):** choose an OSI-approved license and add a `LICENSE` file. Journals and PyPI require one.
+MIT. See `LICENSE`.

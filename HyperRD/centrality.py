@@ -61,7 +61,7 @@ def h_eigenvector_centrality(H: Hypergraph, max_iter: int = 1000, tol: float = 1
 
     Solves ``T x^{k-1} = lambda x^{[k-1]}`` where
     ``(T x^{k-1})_i = sum_{e ∋ i} prod_{j ∈ e \\ i} x_j``, using the shifted
-    power method of Ng, Qi & Zhou (2009) which converges for connected
+    power method of Ng, Qi & Zhou (SIAM J. Matrix Anal. Appl. 2010) which converges for connected
     hypergraphs. The returned vector is positive and sums to 1.
     """
     k = H.is_uniform()
