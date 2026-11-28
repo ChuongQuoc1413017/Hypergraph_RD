@@ -11,8 +11,8 @@ have raised these objections:
 
 | Objection | Status in 0.2 |
 |---|---|
-| Dense `O(n·m)` Python loops; no scalability evidence | Sparse core and vectorized algorithms. The benchmark (`benchmarks/bench_core.py`) shows HyperRD faster than XGI on every operation measured at 10⁵ nodes and 5·10⁵ edges (components ≈9×, Laplacian ≈4×, degrees ≈4×). Construction is on par with Hypergraphx. |
-| No tests, CI, packaging, docs, versioning | 95 tests (91% coverage), CI on 3 OSes × 4 Python versions, `pyproject.toml`, mkdocs API site, CHANGELOG, CITATION.cff |
+| Dense `O(n·m)` Python loops; no scalability evidence | Sparse core and vectorized algorithms. The benchmark (`benchmarks/bench_core.py`) shows HyperRD faster than XGI on every operation measured at 10⁵ nodes and 5·10⁵ edges (components ≈9×, Laplacian ≈4×). Construction is on par with Hypergraphx. |
+| No tests, CI, packaging, docs, versioning | 97 tests (91% coverage), CI on 3 OSes × 4 Python versions, `pyproject.toml`, mkdocs API site, CHANGELOG, CITATION.cff |
 | Several correctness bugs (see CHANGELOG) | Fixed, with regression tests |
 | Non-reproducible randomness | Every stochastic routine takes `seed`; ensembles use `SeedSequence.spawn` |
 | Dynamics only as notebook code, without validation | Library-grade SIS/SIR (Gillespie, discrete, mean field), Kuramoto, consensus, Schelling, validated against theory and published results |
@@ -50,7 +50,7 @@ distinctive.
 
 Minimum checklist for Route A:
 
-- [ ] **License** (MIT/BSD-3/GPL; check university IP policy) → `LICENSE`, `pyproject.toml`, `CITATION.cff`
+- [x] **License**: MIT (`LICENSE`, `pyproject.toml`, `CITATION.cff`)
 - [ ] Public GitHub release `v0.2.0`, PyPI upload (`pip install hyperrd`), Zenodo DOI
 - [ ] Docs site deployed (GitHub Pages: `mkdocs gh-deploy`); notebooks rewritten for the 0.2 API
 - [ ] Re-run `benchmarks/bench_core.py` on a quiet machine, report hardware/versions, add Gillespie scaling

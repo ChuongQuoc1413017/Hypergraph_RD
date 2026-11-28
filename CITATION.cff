@@ -6,8 +6,11 @@ type: software
 authors:
   - family-names: Nguyen
     given-names: Quoc Chuong
+    orcid: "https://orcid.org/0000-0002-3260-9967"
+    affiliation: "Duy Tan University"
   - family-names: Le
     given-names: Trung Kien
+license: MIT
 repository-code: "https://github.com/ChuongQuoc1413017/Hypergraph_RD"
 keywords:
   - hypergraph
@@ -15,7 +18,7 @@ keywords:
   - contagion
   - synchronization
   - early warning signals
-# TODO(authors): add `license:`, ORCID iDs, and a Zenodo DOI (`doi:`) once archived.
+# TODO(authors): add a Zenodo DOI (`doi:`) once v0.2.0 is archived.
 preferred-citation:
   type: article
   title: "Toward a comprehensive simulation framework for hypergraphs: a Python-based approach"

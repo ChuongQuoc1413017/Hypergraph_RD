@@ -17,11 +17,12 @@ A ground-up modernization of the library. The 0.1 API remains available.
 - `dynamics`: hypergraph random walks with stationary distribution, MFPT, spectral gap and entropy rate;
   SIS/SIR with linear/collective/threshold/nonlinear group infection (Gillespie, discrete, mean field),
   epidemic threshold, reproducible ensembles; higher-order Kuramoto with adiabatic sweeps; nonlinear
-  consensus; generalized Schelling model as library code.
+  consensus; generalized Schelling model as library code, with `rule="fraction"` (default) and a
+  group-level `rule="majority"`.
 - `analysis`: KSG/histogram mutual information, lagged MI, transfer entropy; early-warning signals with
   surrogate significance tests.
 - `io`: HIF JSON (undirected and directed), edge lists. `convert`: NetworkX, XGI, HyperNetX, Hypergraphx.
-- `pyproject.toml` packaging, test suite (95 tests), CI workflow, reproduction examples, benchmarks.
+- `pyproject.toml` packaging, test suite (97 tests), CI workflow, reproduction examples, benchmarks.
 
 ### Fixed (0.1 API)
 - `Create_Normal.copy()` crashed (called the constructor without arguments and `int.copy()`).

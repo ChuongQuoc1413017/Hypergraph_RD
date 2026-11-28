@@ -9,6 +9,12 @@ where ``N_e(v)`` are the other members of ``e`` sharing ``v``'s label and
 ``K_v`` the number of edges (``|e| > 1``) containing ``v``. At each step a
 random labelled node with ``G(v) < tau`` relocates to a random vacant node.
 For ``|e| = 2`` the model reduces to Schelling's original network model.
+
+With ``rule="fraction"`` (the default, as above) and edges of equal size, ``G(v)`` equals the
+fraction of same-label co-members in the projected multigraph, so the hypergraph enters only
+through that projection. ``rule="majority"`` is a group-level alternative: an edge counts as
+favourable when at least half of ``v``'s co-members share its label, and ``G(v)`` is the fraction
+of favourable edges. For ``|e| = 2`` both rules coincide.
 """
 
 from __future__ import annotations
@@ -44,6 +50,8 @@ class SchellingModel:
     H : Hypergraph
     group_sizes : number of agents of each label; the remaining nodes are vacant.
     tolerance : tau in ``[0, 1]``; agents with ``G(v) < tau`` want to move.
+    rule : ``"fraction"`` (mean same-label share per edge) or ``"majority"`` (share of edges in
+        which at least half of the co-members share the agent's label).
     require_connected_destination : only move into vacant nodes that belong
         to at least one edge of size > 1 (as in the original implementation).
     """
@@ -56,9 +64,13 @@ class SchellingModel:
         *,
         seed: RNGLike = None,
         require_connected_destination: bool = True,
+        rule: str = "fraction",
     ) -> None:
         if not 0 <= tolerance <= 1:
             raise ValueError("tolerance must lie in [0, 1]")
+        if rule not in ("fraction", "majority"):
+            raise ValueError("rule must be 'fraction' or 'majority'")
+        self.rule = rule
         n = H.num_nodes
         if sum(group_sizes) >= n:
             raise ValueError("at least one node must be vacant")
@@ -87,7 +99,9 @@ class SchellingModel:
         if not es:
             return float("nan")
         lab = self.labels[i]
-        vals = [((self.labels[self._edges[j]] == lab).sum() - 1) / (self._edges[j].size - 1) for j in es]
+        vals = np.array([((self.labels[self._edges[j]] == lab).sum() - 1) / (self._edges[j].size - 1) for j in es])
+        if self.rule == "majority":
+            vals = vals >= 0.5
         return float(np.mean(vals))
 
     def coefficients(self) -> np.ndarray:

@@ -1,0 +1,128 @@
+{
+  "meta": {
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "python": "3.12.13",
+    "hyperrd": "0.2.0",
+    "hypernetx": "2.4.3",
+    "numpy": "2.5.5"
+  },
+  "scaling": [
+    {
+      "n": 1000,
+      "edges": 11941,
+      "events": 20000,
+      "seconds": 1.100138791021891,
+      "us_per_event": 55.00693955109455
+    },
+    {
+      "n": 3000,
+      "edges": 35943,
+      "events": 20000,
+      "seconds": 1.8730212920054328,
+      "us_per_event": 93.65106460027164
+    },
+    {
+      "n": 10000,
+      "edges": 119803,
+      "events": 20000,
+      "seconds": 3.0987164590042084,
+      "us_per_event": 154.93582295021042
+    },
+    {
+      "n": 30000,
+      "edges": 359351,
+      "events": 20000,
+      "seconds": 6.006698166980641,
+      "us_per_event": 300.33490834903205
+    },
+    {
+      "n": 100000,
+      "edges": 1200015,
+      "events": 20000,
+      "seconds": 18.013416208006674,
+      "us_per_event": 900.6708104003336
+    }
+  ],
+  "comparison": [
+    {
+      "n": 1000,
+      "run": 0,
+      "hyperrd_seconds": 0.025879332999465987,
+      "hyperrd_events": 340,
+      "hyperrd_prevalence": 0.366,
+      "hypernetx_seconds": 13.143090208002832,
+      "hypernetx_events": 344,
+      "hypernetx_prevalence": 0.362,
+      "hyperrd_ms_per_event": 0.07611568529254702,
+      "hypernetx_ms_per_event": 38.20665758140358
+    },
+    {
+      "n": 1000,
+      "run": 1,
+      "hyperrd_seconds": 0.030814875004580244,
+      "hyperrd_events": 387,
+      "hyperrd_prevalence": 0.325,
+      "hypernetx_seconds": 9.374392500001704,
+      "hypernetx_events": 344,
+      "hypernetx_prevalence": 0.336,
+      "hyperrd_ms_per_event": 0.07962500001183526,
+      "hypernetx_ms_per_event": 27.25114098837705
+    },
+    {
+      "n": 1000,
+      "run": 2,
+      "hyperrd_seconds": 0.023895915976027027,
+      "hyperrd_events": 365,
+      "hyperrd_prevalence": 0.353,
+      "hypernetx_seconds": 7.527920249995077,
+      "hypernetx_events": 407,
+      "hypernetx_prevalence": 0.373,
+      "hyperrd_ms_per_event": 0.06546826294801925,
+      "hypernetx_ms_per_event": 18.496118550356453
+    },
+    {
+      "n": 1000,
+      "mean_field_prevalence": 0.3315583719133252
+    },
+    {
+      "n": 3000,
+      "run": 0,
+      "hyperrd_seconds": 0.09558937500696629,
+      "hyperrd_events": 1028,
+      "hyperrd_prevalence": 0.344,
+      "hypernetx_seconds": 81.71626979199937,
+      "hypernetx_events": 1049,
+      "hypernetx_prevalence": 0.34833333333333333,
+      "hyperrd_ms_per_event": 0.09298577335308005,
+      "hypernetx_ms_per_event": 77.89920857197271
+    },
+    {
+      "n": 3000,
+      "run": 1,
+      "hyperrd_seconds": 0.08531279198359698,
+      "hyperrd_events": 1105,
+      "hyperrd_prevalence": 0.3456666666666667,
+      "hypernetx_seconds": 74.99953504200676,
+      "hypernetx_events": 1132,
+      "hypernetx_prevalence": 0.3446666666666667,
+      "hyperrd_ms_per_event": 0.07720614659149048,
+      "hypernetx_ms_per_event": 66.25400622085402
+    },
+    {
+      "n": 3000,
+      "run": 2,
+      "hyperrd_seconds": 0.11709449999034405,
+      "hyperrd_events": 1086,
+      "hyperrd_prevalence": 0.3313333333333333,
+      "hypernetx_seconds": 69.89899383299053,
+      "hypernetx_events": 1199,
+      "hypernetx_prevalence": 0.3576666666666667,
+      "hyperrd_ms_per_event": 0.10782182319552859,
+      "hypernetx_ms_per_event": 58.29774297997542
+    },
+    {
+      "n": 3000,
+      "mean_field_prevalence": 0.3319412405754374
+    }
+  ]
+}

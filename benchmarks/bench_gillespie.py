@@ -5,11 +5,13 @@ sparse random hypergraphs with fixed mean pairwise degree 20 and 6 triangles per
 
 Part B - comparison with ``hypernetx.algorithms.temporal.contagion.Gillespie_SIS`` using the
 collective kernel (a susceptible node is infected through an edge at rate tau_|e| when every other
-member is infected), identical hypergraphs, rates and horizon. Reported: wall time, number of events,
-and time-averaged prevalence over the second half of the run (both codes are exact Markov samplers of
-the same process, so prevalence should agree within sampling error).
+member is infected), identical hypergraphs, initial conditions, rates and horizon. Because the
+HyperNetX implementation costs tens of milliseconds per event, the horizon is short (t_max = 0.5);
+reported are wall time per event and the prevalence at t_max, compared with the mean-field value
+(both codes sample the same Markov process, so prevalence should agree within sampling error).
 
-Usage: python benchmarks/bench_gillespie.py      -> benchmarks/gillespie_results.json, paper/figures/fig_gillespie.{pdf,png}
+Usage: python benchmarks/bench_gillespie.py
+Output: benchmarks/gillespie_results.json, paper/figures/fig_gillespie.{pdf,png}
 """
 
 from __future__ import annotations
@@ -46,13 +48,13 @@ def part_a(sizes=(1000, 3000, 10000, 30000, 100000), events=20000):
 
 
 def prevalence_late(t, I, n, t_max):
+    """Prevalence at time t_max (piecewise-constant trajectory)."""
     t, I = np.asarray(t, float), np.asarray(I, float)
-    grid = np.linspace(t_max / 2, t_max, 201)
-    idx = np.clip(np.searchsorted(t, grid, side="right") - 1, 0, t.size - 1)
-    return float(I[idx].mean() / n)
+    idx = int(np.clip(np.searchsorted(t, t_max, side="right") - 1, 0, t.size - 1))
+    return float(I[idx] / n)
 
 
-def part_b(sizes=(1000, 3000), runs=5, tau=0.08, mu=1.0, t_max=20.0):
+def part_b(sizes=(1000, 3000), runs=3, tau=0.08, mu=1.0, t_max=0.5):
     import hypernetx as hnx
     from hypernetx.algorithms.temporal import contagion as hc
 
@@ -72,7 +74,7 @@ def part_b(sizes=(1000, 3000), runs=5, tau=0.08, mu=1.0, t_max=20.0):
                                    initial_infected=init, t_max=t_max, seed=200 + r)
             w1 = time.perf_counter() - t0
             random.seed(300 + r)
-            np.random.seed(300 + r)
+            np.random.seed(300 + r)  # noqa: NPY002 - HyperNetX draws from the global NumPy RNG
             t0 = time.perf_counter()
             t, S, I = hc.Gillespie_SIS(X, {2: tau, 3: tau}, mu, transmission_function=hc.collective_contagion,
                                        initial_infecteds=[int(v) for v in init], tmax=t_max)
@@ -83,9 +85,11 @@ def part_b(sizes=(1000, 3000), runs=5, tau=0.08, mu=1.0, t_max=20.0):
                    "hypernetx_seconds": w2, "hypernetx_events": int(len(t) - 1),
                    "hypernetx_prevalence": prevalence_late(t, I, n, t_max)}
             rows.append(row)
+            row["hyperrd_ms_per_event"] = 1e3 * w1 / max(1, row["hyperrd_events"])
+            row["hypernetx_ms_per_event"] = 1e3 * w2 / max(1, row["hypernetx_events"])
             print("B", {k: (round(v, 4) if isinstance(v, float) else v) for k, v in row.items()})
         _, rho = hrd.mean_field_sis(H, {2: tau, 3: tau}, mu, infection="collective", rho0=0.3, t_max=t_max)
-        rows.append({"n": n, "mean_field_prevalence": float(rho[len(rho) // 2:].mean())})
+        rows.append({"n": n, "mean_field_prevalence": float(rho[-1].mean())})
         print("B mean-field", n, rows[-1]["mean_field_prevalence"])
     return rows
 
@@ -97,7 +101,8 @@ def main():
             "hyperrd": hrd.__version__, "hypernetx": hypernetx.__version__, "numpy": np.__version__}
     a = part_a()
     b = part_b()
-    (ROOT / "benchmarks" / "gillespie_results.json").write_text(json.dumps({"meta": meta, "scaling": a, "comparison": b}, indent=2))
+    out = {"meta": meta, "scaling": a, "comparison": b}
+    (ROOT / "benchmarks" / "gillespie_results.json").write_text(json.dumps(out, indent=2))
     try:
         import matplotlib
 

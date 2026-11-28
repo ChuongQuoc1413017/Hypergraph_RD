@@ -49,7 +49,7 @@ are exactly reproducible.
 
 ## Validation and reproducibility
 
-`tests/` (95 tests, 91% line coverage) checks the library against analytical results and published findings:
+`tests/` (97 tests, 91% line coverage) checks the library against analytical results and published findings:
 
 * Laplacian null spaces, spectra and row sums; Zhou-walk stationary distribution `π ∝ d`;
   mean first-passage times on complete hypergraphs; clustering and components versus NetworkX.
@@ -83,4 +83,4 @@ See `CITATION.cff`. If you use HyperRD, please cite:
 
 ## License
 
-**TODO (authors):** choose an OSI-approved license and add a `LICENSE` file. Journals and PyPI require one.
+MIT. See `LICENSE`.

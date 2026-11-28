@@ -1,3 +1,5 @@
+import itertools
+
 import numpy as np
 import pytest
 
@@ -200,3 +202,27 @@ def test_schelling_reduces_unhappiness():
     for v in range(H.num_nodes):
         g = model.coefficient(v)
         assert np.isnan(g) or 0 <= g <= 1
+
+
+def test_schelling_fraction_rule_equals_projection():
+    """For uniform edge sizes the fraction rule depends only on the projected multigraph."""
+    H = hrd.Hypergraph([(0, 1, 2), (0, 3, 4), (1, 3, 5), (2, 4, 5), (0, 5, 6)])
+    P = hrd.Hypergraph()
+    P.add_nodes_from(H.nodes)
+    P.add_edges_from([p for e in H.edges.values() for p in itertools.combinations(sorted(e), 2)])
+    a = hrd.SchellingModel(H, [3, 3], 0.5, seed=4)
+    b = hrd.SchellingModel(P, [3, 3], 0.5, seed=4)
+    b.labels = a.labels.copy()
+    np.testing.assert_allclose(a.coefficients(), b.coefficients(), equal_nan=True)
+
+
+def test_schelling_majority_rule():
+    H = hrd.Hypergraph([(0, 1, 2), (0, 3, 4)])
+    m = hrd.SchellingModel(H, [3, 1], 0.5, seed=0, rule="majority")
+    m.labels = np.array([0, 0, 1, 1, 1])
+    assert m.coefficient(0) == 0.5          # edge (0,1,2): 1 of 2 same -> favourable; (0,3,4): 0 of 2
+    f = hrd.SchellingModel(H, [3, 1], 0.5, seed=0)
+    f.labels = m.labels.copy()
+    assert f.coefficient(0) == 0.25
+    with pytest.raises(ValueError):
+        hrd.SchellingModel(H, [3, 1], 0.5, rule="median")

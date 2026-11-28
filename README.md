@@ -49,7 +49,7 @@ are exactly reproducible.
 
 ## Validation and reproducibility
 
-`tests/` (95 tests, 91% line coverage) checks the library against analytical results and published findings:
+`tests/` (97 tests, 91% line coverage) checks the library against analytical results and published findings:
 
 * Laplacian null spaces, spectra and row sums; Zhou-walk stationary distribution `π ∝ d`;
   mean first-passage times on complete hypergraphs; clustering and components versus NetworkX.
@@ -65,6 +65,8 @@ The `examples/` scripts regenerate the figures in `paper/figures/`:
 | `01_simplicial_contagion_bistability.py` | discontinuous transition and bistability of simplicial contagion (Iacopini et al., *Nat. Commun.* 2019) |
 | `02_explosive_synchronization.py` | abrupt synchronization and hysteresis with triadic coupling (Skardal & Arenas, *Commun. Phys.* 2020) |
 | `03_early_warning_explosive_collapse.py` | early-warning indicators before the explosive collapse of higher-order contagion (new application) |
+| `04_ews_ensemble_roc.py` | ensemble ROC test of the early-warning indicators (30 ramps vs 30 controls) |
+| `05_schelling_group_size.py` | group size and satisfaction rule in the hypergraph Schelling model, with pairwise-projection controls |
 | `benchmarks/bench_core.py` | runtime comparison with XGI and Hypergraphx |
 
 ## Backward compatibility
