@@ -1,28 +1,35 @@
-# -*- coding: utf-8 -*-
-"""
-Created on Mon Jul 17 19:50:30 2023
+"""Legacy HyperRD 0.1 metrics; see :mod:`HyperRD.metrics` for the modern API."""
 
-@author: ASUS
-"""
+from __future__ import annotations
 
-from HyperRD.Hgraph import *
+import numpy as np
 
-def density(graph: object) -> float:
-    '''return the density of hypergraph:
-       density = (the number of edges) / (the number of possible edges)'''
-    return len(graph.edges) / (2**len(graph.vertices) - 1)
+from .Hgraph import Create
 
-def girth(graph: object) -> int:
-    '''return the size of the smallest non-empty hyperedge in the hypergraph'''
+__all__ = ["density", "girth", "average_vertex_degree", "average_edge_size", "Create", "np"]
+
+
+def density(graph: Create) -> float:
+    """Number of edges divided by the ``2^n - 1`` possible non-empty edges."""
+    return len(graph.edges) / (2 ** len(graph.vertices) - 1)
+
+
+def girth(graph: Create) -> int:
+    """Size of the smallest edge.
+
+    .. deprecated:: 0.2
+       In hypergraph theory *girth* means the length of the shortest Berge
+       cycle; use :func:`HyperRD.metrics.min_edge_size` instead.
+    """
     return min(len(edge) for edge in graph.edges)
 
-def average_vertex_degree(graph: object) -> float:
-    graph.incidence_matrix()
-    '''return the average degree across all vertices in the hypergraph'''
-    total_degree = [graph.degree_vertex(graph.dict_of_vertices()[vertex]) for vertex in range(len(graph.vertices))]
-    return sum(total_degree) / len(total_degree)
 
-def average_edge_size(graph: object) -> float:
-    '''return the average size across all edges in the hypergraph'''
-    total_size = [len(edge) for edge in graph.edges]
-    return sum(total_size) / len(total_size)
+def average_vertex_degree(graph: Create) -> float:
+    graph.incidence_matrix()
+    degrees = [graph.degree_vertex(v) for v in graph.dict_of_vertices().values()]
+    return sum(degrees) / len(degrees)
+
+
+def average_edge_size(graph: Create) -> float:
+    sizes = [len(edge) for edge in graph.edges]
+    return sum(sizes) / len(sizes)

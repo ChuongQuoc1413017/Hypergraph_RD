@@ -1,83 +1,86 @@
-# Hypergraph_RD
-Python package for Random and Dynamical Hypergraph Computation
+# HyperRD — Random and Dynamical Hypergraph Computation
 
-## Library Requirement
-- mandatory: `random`, `itertools`, `numpy`
-- optional: `networkx`, `hypernetx`, `xgi`
+HyperRD is a Python library for **stochastic and deterministic dynamics on higher-order networks**.
+It combines a fast sparse hypergraph core with validated simulators (exact Gillespie, discrete-time and
+mean-field) for group contagion, higher-order synchronization, consensus, random walks and segregation.
+It also includes the time-series tools needed to analyse those dynamics: mutual information, transfer
+entropy, and early-warning signals of critical transitions.
 
-## Structure
-- `HyperRD.Hgraph`: store all `class` objects
-  - `Hgraph.Create`: undirected hypergraph object, including the following features and methods:
-    - Features:
-        - `vertices`: python set of vertices
-        - `vertices_dict`: python dictionary of vertices
-        - `vertices_weight`: python list of vertex weights **(still developed)**
-        - `edges`: python set of hyperedges
-        - `edges_dict`: python dictionary of hyperedges
-        - `edges_weight`: python list of hyperedge weights **(still developed)**
-        - `inci_matrix`: numpy matrix of an incidence matrix representation
-    - Methods:
-        - `add_vertex()`: add a vertex
-        - `add_edge()`: add a hyperedge
-        - `dict_of_vertices()`: return vertices in terms of an encoded dictionary
-        - `dict_of_edges()`: return hyperedges in terms of an encoded dictionary
-        - `degree_vertex()`: return a degree of a vertex
-        - `degree_edge()`: return a degree of a hyperedge
-        - `diag_vertex()`: return a numpy diagonal matrix of vertex degrees
-        - `diag_edge()`: return a numpy diagonal matrix of hyperedge degrees
-        - `remove_vertex()`: remove a vertex
-        - `remove_edge()`: remove a hyperedge
-        - `incidence_matrix()`: calculate an incidence matrix and store this matrix in `inci_matrix`
-        - `copy()`: make a copy of graph
-  - `Hgraph.Create_Normal`: undirected normal graph object, including the following features and methods:
-    - Features:
-        - `vertices`: number of vertices
-        - `adj`: adjacency list of graph
-    - Methods:
-        - `add_edge()`: add edge
-        - `dfs_utility()`: depth-first search algorithm to traverse the graph
-        - `connected_components()`: return a list of connected components
-        - `copy()`: make a copy of graph
-  - `Hgraph.Create_Direct`: directed hypergraph object (inherit class of Create), including the following features and methods:
-    - Features:
-        - `edges_direct`: set of directed hyperedges, in form `[start, end]`, where `start` and `end` are subsets of vertex set 
-    - Methods:
-        - `add_edge_direct()`: add a directed hyperedge
-  - `Hgraph.Multilayer`: multilayer hypergraph object, including the following features and methods:
-    - Features:
-      - `layers`: list of hypergraphs
-      - `interlink`: set of interlinking hyperedge
-    - Methods:
-      - `add_graph()`: add layer
-      - `add_interlink()`: add interlinking hyperedge
-      - `number_of_layer`: return number of layers
-## Analyze tools
-- `HyperRD.Halgorithm`: tools to analyze hypergraphs
-  - `vertex_connected()`: check if two vertices are connected
-  - `graph_connected()`: check if a hypergraph is fully connected
-  - `components_connected()`: return a list of connected components in the hypergraph
-  - `simple_reduction()`: reduce hypergraph to simple hypergraph (has no repeated hyperedge)
-  - `graph_expansion()`: expand a hypergraph to a normal graph, based on *chapter 2* of this book [Hypergraph Computation](https://link.springer.com/book/10.1007/978-981-99-0185-2)
-    - `mode == 'clique'`: clique expansion
-    - `mode == 'star'`: star expansion or birpartite equivalence
-    - `mode == 'line'`: line expansion **(still developed)**
-- `HyperRD.Hmetric`: metrics on hypergraphs
-  - `density()`: return the density of hypergraph
-  - `girth()`: return the size of the smallest non-empty hyperedge in the hypergraph
-  - `average_vertex_degree()`: return the average degree across all vertices in the hypergraph
-  - `average_edge_size()`: return the average size across all edges in the hypergraph
-## Random hypergraph generator
-- `HyperRD.Hrandom`: generate random hypergraphs
-  - `simple_matrix()`: each element of an incidence matrix will be set value *1* randomly with probability *p* **(uniform distribution)**
-  - `simple_bipartite()`: create a random hypergraph with probability *p* **(uniform distribution)**
-  - `simple_powersets()`: create a random hypergraph with probability *p*, based on the random choice of all possible edges (power set of vertices) **(uniform distribution)**
-  - `simple_order()`: similar to `simple_powersets()`, but the degree of each hyperedge has a bound (the cardinality of the hyperedge is less than a fixed integer) **(uniform distribution)**
-  - `k_uniform()`: create a k-uniform hypergraph with probability *p* **(uniform distribution)**
-## Stochastic processes on hypergraph
-- `HyperRD.Hdynamic`: analyze stochastic processes on hypergraph
-  - `transit_prob_matrix()`: return a uniform transition probability matrix of hypergraph (simple random walk)
-## Switch to other platforms
-- `HyperRD.Htranslate`: change to other platforms (check the optional section of library requirement)
-  - `hyperrd_to_networkx()`: switch from `Hgraph.Create_Normal` object to [`NetworkX`](https://networkx.org/documentation/stable/index.html) object
-  - `hyperrd_to_hypernetx()`: switch from `Hgraph.Create` object to [`HyperNetX`](https://pnnl.github.io/HyperNetX) object
-  - `hyperrd_to_xgi()`: switch from `Hgraph.Create` object to [`XGI`](https://xgi.readthedocs.io/en/stable/) object
+```python
+import HyperRD as hrd
+
+# Random simplicial complex of Iacopini et al. (2019): <k1> = 20 links, <kΔ> = 6 triangles per node
+H = hrd.random_simplicial_complex(1000, *hrd.rsc_probabilities(1000, k1=20, k2=6), seed=1)
+
+# Simplicial SIS contagion: pairwise + collective triadic infection
+res = hrd.simulate_sis(H, beta={2: 0.002, 3: 0.02}, mu=0.05, infection="collective",
+                       method="discrete", initial_infected=0.4, t_max=500, seed=1)
+
+# Critical-slowing-down indicators with surrogate significance tests
+ews = hrd.early_warning_signals(res.prevalence, n_surrogates=199, seed=1)
+print(ews.summary())
+```
+
+## Installation
+
+```bash
+pip install -e .                 # core: numpy, scipy, networkx
+pip install -e ".[interop,plot]" # + XGI, HyperNetX, Hypergraphx, matplotlib
+pip install -e ".[dev]"          # + tests, docs, linters
+```
+
+Python ≥ 3.10.
+
+## What's inside
+
+| Module | Highlights |
+|---|---|
+| `core` | `Hypergraph` (weighted, multi-edges, attributes, cached sparse incidence), `DiHypergraph`, `MultilayerHypergraph` with supra-Laplacian |
+| `linalg` | clique adjacency; Zhou normalized, Bolla, random-walk and clique Laplacians; generalized order-*d* and **multiorder Laplacians** (Lucas et al. 2020); spectra |
+| `algorithms` | connected components, **s-walks / s-components / s-distance** (Aksoy et al. 2020), distances, Sperner reduction, k-core, clique / star / **line expansion** (Yang et al. 2022) |
+| `generators` | Erdős–Rényi (uniform/non-uniform, sparse sampling), **random simplicial complex** (Iacopini et al. 2019), **Chung–Lu**, **configuration model + degree/size-preserving MCMC** (Chodrow 2020), hypergraph **SBM**, preferential attachment |
+| `metrics` / `centrality` | density, degree/size distributions, assortativity (Chodrow 2020), clustering, edge overlap; clique / **H-eigenvector** (Benson 2019) / **nonlinear eigenvector** (Tudisco & Higham 2021) centralities, PageRank |
+| `dynamics` | random walks (Zhou, Carletti et al. 2020), stationary distributions, mean first-passage times, entropy rate; **SIS/SIR with linear, collective (simplicial), threshold and nonlinear group infection**, exact Gillespie and discrete-time solvers, individual-based mean field, epidemic thresholds, seeded ensembles; **higher-order Kuramoto** (Skardal & Arenas 2020) with adiabatic sweeps; **nonlinear consensus** (Neuhäuser et al. 2020); generalized **Schelling** segregation (Nguyen & Le 2024) |
+| `analysis` | KSG and histogram **mutual information**, lagged MI, **transfer entropy**; **early-warning signals** (variance, AC1, CV, skewness, kurtosis, Kendall τ, AR(1)/phase/shuffle surrogate tests) |
+| `io` / `convert` | **HIF** (Hypergraph Interchange Format) JSON, edge lists; NetworkX, XGI, HyperNetX, Hypergraphx |
+
+Every stochastic function takes a `seed` (`int`, `SeedSequence` or `numpy.random.Generator`), so all results
+are exactly reproducible.
+
+## Validation and reproducibility
+
+`tests/` (95 tests, 91% line coverage) checks the library against analytical results and published findings:
+
+* Laplacian null spaces, spectra and row sums; Zhou-walk stationary distribution `π ∝ d`;
+  mean first-passage times on complete hypergraphs; clustering and components versus NetworkX.
+* KSG mutual information against the Gaussian closed form `−½ log(1−ρ²)`; transfer-entropy directionality.
+* Exact Gillespie SIS against the quenched mean-field endemic state, and the mean-field epidemic threshold `1/λ_max(A)`.
+* Bistability of simplicial contagion (Iacopini et al. 2019).
+* Detection of critical slowing down in AR(1) processes approaching a tipping point.
+
+The `examples/` scripts regenerate the figures in `paper/figures/`:
+
+| Script | Reproduces |
+|---|---|
+| `01_simplicial_contagion_bistability.py` | discontinuous transition and bistability of simplicial contagion (Iacopini et al., *Nat. Commun.* 2019) |
+| `02_explosive_synchronization.py` | abrupt synchronization and hysteresis with triadic coupling (Skardal & Arenas, *Commun. Phys.* 2020) |
+| `03_early_warning_explosive_collapse.py` | early-warning indicators before the explosive collapse of higher-order contagion (new application) |
+| `benchmarks/bench_core.py` | runtime comparison with XGI and Hypergraphx |
+
+## Backward compatibility
+
+The HyperRD 0.1 API used in the [arXiv:2401.03917](https://arxiv.org/abs/2401.03917) preprint and the `Demo/`
+notebooks still works (`HyperRD.Hgraph.Create`, `Halgorithm`, `Hmetric`, `Hrandom`, `Hdynamic`,
+`Htranslate`). Several 0.1 bugs are fixed (see `CHANGELOG.md`). Convert legacy objects with
+`graph.to_hypergraph()`.
+
+## Citing
+
+See `CITATION.cff`. If you use HyperRD, please cite:
+
+> Q. C. Nguyen and T. K. Le, *Toward a comprehensive simulation framework for hypergraphs: a Python-based
+> approach*, arXiv:2401.03917 (2024).
+
+## License
+
+**TODO (authors):** choose an OSI-approved license and add a `LICENSE` file. Journals and PyPI require one.

@@ -1,110 +1,84 @@
-# -*- coding: utf-8 -*-
-"""
-Created on Mon Jul 17 19:50:30 2023
+"""Legacy HyperRD 0.1 algorithms; see :mod:`HyperRD.algorithms` for the modern API."""
 
-@author: ASUS
-"""
+from __future__ import annotations
 
-from HyperRD.Hgraph import *
 import itertools
 
-def vertex_connected(graph: object, start: object, end: object) -> bool:
-    '''check whether two vertices are connected'''
-    keys = list(graph.vertices)
-    keys.sort()
-    values = [False] * len(keys)
-    visited = {k: v for k, v in zip(keys, values)}
-    edges = graph.edges
-    
-    # Create a queue for BFS
-    queue = []
+import numpy as np
 
-    # Mark the source node as
-    # visited and enqueue it
-    queue.append(start)
-    visited[start] = True
+from . import algorithms as _alg
+from .Hgraph import Create, Create_Normal
 
-    while queue:
+__all__ = [
+    "vertex_connected",
+    "graph_connected",
+    "components_connected",
+    "simple_reduction",
+    "graph_expansion",
+    "Create",
+    "Create_Normal",
+    "itertools",
+    "np",
+]
 
-        # Dequeue a vertex from
-        # queue and print it
-        point = queue.pop(0)
 
-        # Get all adjacent vertices of the
-        # dequeued vertex s.
-        # If an adjacent has not been visited,
-        # then mark it visited and enqueue it
-        for edge in edges:
-            if point in edge:
-                for vertex in edge:
-                    if visited[vertex] == False:
-                        queue.append(vertex)
-                        visited[vertex] = True
-                    if visited[end] == True:
-                        return True
-    return False
+def vertex_connected(graph: Create, start, end) -> bool:
+    """Whether a hyperpath joins ``start`` and ``end``."""
+    if start not in graph.vertices or end not in graph.vertices:
+        return False
+    if start == end:
+        return True
+    return _alg.node_connected(graph.to_hypergraph(), start, end)
 
-def graph_connected(graph: object) -> bool:
-    '''check whether a graph is connected'''
-    vertices = list(graph.vertices)
-    for u in vertices:
-        for v in vertices:
-            if u != v:
-                if not vertex_connected(graph, u, v):
-                    return False
-    return True
 
-def components_connected(graph: object) -> list:
-    '''return list of connected components'''
-    vertices = graph.vertices_dict
-    edges = graph.edges_dict
-    vertices_length = len(vertices)
-    edges_length = len(edges)
-    normal_graph = Create_Normal(vertices_length + edges_length)
-    
-    for vertex in range(vertices_length):
-        for edge in range(edges_length):
-            if vertices[vertex] in edges[edge]:
-                normal_graph.add_edge(vertex, edge + vertices_length)
-            
-    cc = normal_graph.connected_components()
-    components = []
-    for cluster in cc:
-        component = []
-        for i in cluster:
-            if i < vertices_length:
-                component.append(vertices[i])
-        components.append(component)
-        
-    return components
+def graph_connected(graph: Create) -> bool:
+    """Whether the hypergraph is connected (linear time; 0.1 used O(n^2) BFS calls)."""
+    if not graph.vertices:
+        return True
+    return _alg.is_connected(graph.to_hypergraph())
 
-def simple_reduction(graph: object) -> object:
-    '''reduce hypergraph to simple hypergraph'''
-    graph_new = graph.copy()
-    edge_list = list(graph.edges)
-    for i in range(len(edge_list)):
-        for j in range(len(edge_list)):
-            if i != j and edge_list[j].issubset(edge_list[i]):
-                edge_list_new = list(graph_new.edges)
-                if edge_list[j] in edge_list_new:
-                    graph_new.remove_edge(edge_list[j])
-    return graph_new
 
-def graph_expansion(graph: object, mode: str) -> object:
-    '''expand hypergraph to normal graph'''
-    vertices = graph.vertices_dict
-    vertices_swap = {v: k for k, v in vertices.items()}
-    edges = graph.edges_dict
-    vertices_length = len(vertices)
-    edges_length = len(edges)
-    if mode == 'clique':
-        g = Create_Normal(vertices_length)
-        for edge in range(edges_length):
-            for i in itertools.combinations(edges[edge], 2):
-                g.add_edge(vertices_swap[i[0]], vertices_swap[i[1]])
-    elif mode == 'star':
-        g = Create_Normal(vertices_length + edges_length)
-        for edge in range(edges_length):
-            for i in edges[edge]:
-                g.add_edge(edge + vertices_length, vertices_swap[i])
+def components_connected(graph: Create) -> list:
+    """Connected components as lists of vertices."""
+    comps = _alg.connected_components(graph.to_hypergraph())
+    order = {v: i for i, v in graph.dict_of_vertices().items()}
+    return sorted((sorted(c, key=order.get) for c in comps), key=lambda c: order[c[0]])
+
+
+def simple_reduction(graph: Create) -> Create:
+    """Remove every edge strictly contained in another edge."""
+    return Create.from_hypergraph(_alg.reduced_hypergraph(graph.to_hypergraph()))
+
+
+def graph_expansion(graph: Create, mode: str) -> Create_Normal:
+    """Expand to a normal graph: ``'clique'``, ``'star'`` or ``'line'``.
+
+    Vertex ``i`` of the result is ``graph.vertices_dict[i]``; in star mode
+    vertex ``n + j`` is edge ``graph.edges_dict[j]``; in line mode vertices are
+    the incidences ``(v, e)`` enumerated edge by edge.
+    """
+    vertices = graph.dict_of_vertices()
+    edges = graph.dict_of_edges()
+    graph.vertices_dict, graph.edges_dict = vertices, edges
+    pos = {v: k for k, v in vertices.items()}
+    n, m = len(vertices), len(edges)
+    if mode == "clique":
+        g = Create_Normal(n)
+        for j in range(m):
+            for u, v in itertools.combinations(edges[j], 2):
+                g.add_edge(pos[u], pos[v])
+    elif mode == "star":
+        g = Create_Normal(n + m)
+        for j in range(m):
+            for v in edges[j]:
+                g.add_edge(j + n, pos[v])
+    elif mode == "line":
+        incid = [(v, j) for j in range(m) for v in edges[j]]
+        idx = {x: i for i, x in enumerate(incid)}
+        g = Create_Normal(len(incid))
+        for a, b in itertools.combinations(incid, 2):
+            if a[0] == b[0] or a[1] == b[1]:
+                g.add_edge(idx[a], idx[b])
+    else:
+        raise ValueError("mode must be 'clique', 'star' or 'line'")
     return g

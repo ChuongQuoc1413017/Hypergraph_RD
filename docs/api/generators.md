@@ -1,0 +1,3 @@
+# Generators
+
+::: HyperRD.generators

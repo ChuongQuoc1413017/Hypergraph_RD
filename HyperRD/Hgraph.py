@@ -1,214 +1,246 @@
-# -*- coding: utf-8 -*-
-"""
-Created on Mon Jul 17 19:46:14 2023
+"""Legacy HyperRD 0.1 data structures (kept for backward compatibility).
 
-@author: ASUS
+New code should use :class:`HyperRD.Hypergraph`, :class:`HyperRD.DiHypergraph`
+and :class:`HyperRD.MultilayerHypergraph`. Every legacy object converts with
+``.to_hypergraph()`` and ``Create.from_hypergraph(H)``.
+
+Bugs fixed relative to 0.1: ``Create_Normal.copy`` crashed; ``remove_vertex``
+could leave empty edges; ``Create_Direct.add_edge_direct`` validated the
+tail twice; ``Multilayer.add_interlink`` ignored the layer and raised on
+lists; vertex ordering failed for mixed, unsortable vertex types.
 """
+
+from __future__ import annotations
 
 import numpy as np
 
-class Create(object):
-    
-    # init function to declare class variables
-    def __init__(self):
-        
-        # For vertices
-        self.vertices = set()
-        self.vertices_dict = {}
-        self.vertices_weight = []
-        
-        # For edges
-        self.edges = set()
-        self.edges_dict = {}
-        self.edges_weight = []
-        
-        # For representation
+from .core import DiHypergraph, Hypergraph, MultilayerHypergraph
+
+# ``np`` is re-exported because 0.1 notebooks relied on ``from HyperRD.Hgraph import *``.
+__all__ = ["Create", "Create_Normal", "Create_Direct", "Multilayer", "np"]
+
+
+def _sorted(values):
+    try:
+        return sorted(values)
+    except TypeError:
+        return sorted(values, key=repr)
+
+
+class Create:
+    """Undirected simple hypergraph (legacy API; edges are a set of frozensets)."""
+
+    def __init__(self) -> None:
+        self.vertices: set = set()
+        self.vertices_dict: dict = {}
+        self.vertices_weight: list = []
+        self.edges: set = set()
+        self.edges_dict: dict = {}
+        self.edges_weight: list = []
         self.inci_matrix = []
-        
-    def add_vertex(self: object, vertex: object) -> None:
-        '''add vertex'''
-        (self.vertices).add(vertex)
+
+    def add_vertex(self, vertex) -> None:
+        self.vertices.add(vertex)
         self.vertices_dict = self.dict_of_vertices()
-        
-    def add_edge(self: object, edge: list) -> None:
-        '''add edge'''
-        if set(edge) != set():
-            edge = frozenset(edge)
-            (self.edges).add(edge)
-            for vertex in edge:
-                (self.vertices).add(vertex)
+
+    def add_edge(self, edge) -> None:
+        edge = frozenset(edge)
+        if edge:
+            self.edges.add(edge)
+            self.vertices.update(edge)
             self.vertices_dict = self.dict_of_vertices()
             self.edges_dict = self.dict_of_edges()
-            
-    def dict_of_vertices(self: object) -> dict:
-        '''return list of vertices in term of Python dictionary'''
-        keys = range(len(self.vertices))
-        values = list(self.vertices)
-        values.sort()
-        vertices_dict = {k: v for k, v in zip(keys, values)}
-        return vertices_dict
-        
-    def dict_of_edges(self: object) -> dict:
-        '''return list of edges in term of Python dictionary'''
-        keys = range(len(self.edges))
-        values = self.edges
-        edges_dict = {k: v for k, v in zip(keys, values)}
-        return edges_dict
 
-    def degree_vertex(self: object, vertex: object) -> float:
-        '''return degree of vertex'''
-        vertices_dict = self.vertices_dict
+    def dict_of_vertices(self) -> dict:
+        return dict(enumerate(_sorted(self.vertices)))
+
+    def dict_of_edges(self) -> dict:
+        return dict(enumerate(self.edges))
+
+    def _ensure_matrix(self) -> None:
+        if len(self.inci_matrix) == 0 or np.shape(self.inci_matrix) != (len(self.vertices), len(self.edges)):
+            self.incidence_matrix()
+
+    def degree_vertex(self, vertex) -> float:
         if vertex not in self.vertices:
-            return 0.
-        else:
-            key = list(filter(lambda x: vertices_dict[x] == vertex, vertices_dict))[0]
-            return np.sum((self.inci_matrix)[key, :])
+            return 0.0
+        self._ensure_matrix()
+        key = next(k for k, v in self.vertices_dict.items() if v == vertex)
+        return float(np.sum(self.inci_matrix[key, :]))
 
-    def degree_edge(self: object, edge: set) -> float:
-        '''return degree of edge'''
-        edge_dict = self.edges_dict
+    def degree_edge(self, edge) -> float:
+        edge = frozenset(edge)
         if edge not in self.edges:
-            return 0.
-        else:
-            key = list(filter(lambda x: edge_dict[x] == edge, edge_dict))[0]
-            return np.sum((self.inci_matrix)[:, key])
-        
-    def diag_vertex(self: object) -> np.matrix:
-        '''return a diagonal matrix of vertex degrees'''
+            return 0.0
+        self._ensure_matrix()
+        key = next(k for k, v in self.edges_dict.items() if v == edge)
+        return float(np.sum(self.inci_matrix[:, key]))
+
+    def diag_vertex(self) -> np.matrix:
         return np.matrix(np.diag([self.degree_vertex(self.vertices_dict[i]) for i in range(len(self.vertices_dict))]))
-    
-    def diag_edge(self: object) -> np.matrix:
-        '''return a diagonal matrix of edge degree'''
+
+    def diag_edge(self) -> np.matrix:
         return np.matrix(np.diag([self.degree_edge(self.edges_dict[i]) for i in range(len(self.edges_dict))]))
-    
-    def remove_vertex(self: object, vertex: object) -> None:
-        '''remove vertex from graph'''
-        (self.vertices).remove(vertex)
-        old_edges = self.edges
-        if frozenset([vertex]) in old_edges:
-            (self.edges).remove(frozenset([vertex]))
-        new_edges = set()
-        for edge in old_edges:
-            new_edges.add(edge.difference(frozenset([vertex])))
-        self.edges = new_edges
-        
+
+    def remove_vertex(self, vertex) -> None:
+        """Remove ``vertex`` from the hypergraph and from every edge (empty edges are dropped)."""
+        self.vertices.remove(vertex)
+        self.edges = {e - {vertex} for e in self.edges if e - {vertex}}
         self.vertices_dict = self.dict_of_vertices()
         self.edges_dict = self.dict_of_edges()
-        
-    def remove_edge(self: object, edge: object) -> None:
-        '''remove edge from graph'''
-        (self.edges).remove(frozenset(edge))
+        self.inci_matrix = []
+
+    def remove_edge(self, edge) -> None:
+        self.edges.remove(frozenset(edge))
         self.edges_dict = self.dict_of_edges()
-        
-    def incidence_matrix(self: object) -> np.matrix:
-        '''return incidence matrix of graph'''
-        vertices_dict = self.vertices_dict
-        edges_dict =  self.edges_dict
-        inci_matrix = np.zeros((len(vertices_dict), len(edges_dict)))
-        for i in range(len(vertices_dict)):
-            for j in range(len(edges_dict)):
-                if vertices_dict[i] in edges_dict[j]:
-                    inci_matrix[i][j] = 1
-        self.inci_matrix = np.matrix(inci_matrix)
+        self.inci_matrix = []
+
+    def incidence_matrix(self) -> np.matrix:
+        self.vertices_dict = self.dict_of_vertices()
+        self.edges_dict = self.dict_of_edges()
+        pos = {v: i for i, v in self.vertices_dict.items()}
+        M = np.zeros((len(self.vertices_dict), len(self.edges_dict)))
+        for j, e in self.edges_dict.items():
+            for v in e:
+                M[pos[v], j] = 1
+        self.inci_matrix = np.matrix(M)
         return self.inci_matrix
-    
-    def copy(self: object) -> object:
-        '''return a copy version of graph)'''
-        graph_copy = Create()
-        graph_copy.vertices= self.vertices.copy()
-        graph_copy.vertices_dict = self.vertices_dict.copy()
-        graph_copy.vertices_weight = self.vertices_weight.copy()
-        graph_copy.edges = self.edges.copy()
-        graph_copy.edges_dict = self.edges_dict.copy()
-        graph_copy.edges_weight = self.edges_weight.copy()
-        graph_copy.inci_matrix = self.incidence_matrix()
-        return graph_copy
-        
-class Create_Normal(object):
- 
-    # init function to declare class variables
-    def __init__(self, vertices):
-        
-        # represent graph as adjacency list
-        self.vertices = vertices
-        self.adj = [[] for i in range(vertices)]
-        
-    def add_edge(self: object, start: int, end: int) -> None:
-        '''add edge'''
+
+    def copy(self) -> Create:
+        g = Create()
+        g.vertices = set(self.vertices)
+        g.vertices_dict = dict(self.vertices_dict)
+        g.vertices_weight = list(self.vertices_weight)
+        g.edges = set(self.edges)
+        g.edges_dict = dict(self.edges_dict)
+        g.edges_weight = list(self.edges_weight)
+        g.inci_matrix = g.incidence_matrix()
+        return g
+
+    # -- bridges to the modern API ------------------------------------- #
+    def to_hypergraph(self) -> Hypergraph:
+        H = Hypergraph(nodes=_sorted(self.vertices))
+        for j in range(len(self.edges_dict)):
+            H.add_edge(self.edges_dict[j], id=j)
+        for e in self.edges:
+            if not H.has_edge(e):
+                H.add_edge(e)
+        return H
+
+    @classmethod
+    def from_hypergraph(cls, H: Hypergraph) -> Create:
+        g = cls()
+        for v in H.nodes:
+            g.vertices.add(v)
+        for mem in H.edges.values():
+            g.edges.add(frozenset(mem))
+        g.incidence_matrix()
+        return g
+
+
+class Create_Normal:  # noqa: N801 - legacy name
+    """Undirected graph on vertices ``0..n-1`` stored as adjacency lists (legacy API)."""
+
+    def __init__(self, vertices: int) -> None:
+        self.vertices = int(vertices)
+        self.adj: list[list[int]] = [[] for _ in range(self.vertices)]
+
+    def add_edge(self, start: int, end: int) -> None:
         self.adj[start].append(end)
         self.adj[end].append(start)
- 
-    def dfs_utility(self: object, temp: list, vertex: int, visited: list) -> list:
-        '''Depth-first search algorithm'''
-        # Mark the current vertex as visited
+
+    def dfs_utility(self, temp: list, vertex: int, visited: list) -> list:
+        """Iterative DFS (the recursive 0.1 version overflowed on large components)."""
+        stack = [vertex]
         visited[vertex] = True
- 
-        # Store the vertex to list
-        temp.append(vertex)
- 
-        # Repeat for all vertices adjacent
-        # to this vertex v
-        for i in self.adj[vertex]:
-            if visited[i] == False:
- 
-                # Update the list
-                temp = self.dfs_utility(temp, i, visited)
+        while stack:
+            v = stack.pop()
+            temp.append(v)
+            for w in self.adj[v]:
+                if not visited[w]:
+                    visited[w] = True
+                    stack.append(w)
         return temp
- 
-    # Method to retrieve connected components
-    # in an undirected graph
-    def connected_components(self: object) -> list:
-        '''return list of connected components'''
-        visited = []
-        components = []
-        for i in range(self.vertices):
-            visited.append(False)
-        for vertex in range(self.vertices):
-            if visited[vertex] == False:
-                temp = []
-                components.append(self.dfs_utility(temp, vertex, visited))
-        return components
-    
-    def copy(self: object) -> object:
-        '''return a copy version of graph'''
-        graph_copy = Create_Normal()
-        graph_copy.vertices = self.vertices.copy()
-        graph_copy.adj = self.adj.copy()
-        return graph_copy
-    
-class Create_Direct(Create):
-    
-    def __init__(self):
+
+    def connected_components(self) -> list:
+        visited = [False] * self.vertices
+        comps = []
+        for v in range(self.vertices):
+            if not visited[v]:
+                comps.append(sorted(self.dfs_utility([], v, visited)))
+        return comps
+
+    def copy(self) -> Create_Normal:
+        g = Create_Normal(self.vertices)
+        g.adj = [list(a) for a in self.adj]
+        return g
+
+    def to_networkx(self):
+        import networkx as nx
+
+        G = nx.MultiGraph() if any(len(a) != len(set(a)) for a in self.adj) else nx.Graph()
+        G.add_nodes_from(range(self.vertices))
+        for u, nbrs in enumerate(self.adj):
+            for v in nbrs:
+                if u <= v:
+                    G.add_edge(u, v)
+        return G
+
+
+class Create_Direct(Create):  # noqa: N801 - legacy name
+    """Directed hypergraph (legacy API): ``edges_direct`` holds ``(tail, head)`` pairs."""
+
+    def __init__(self) -> None:
         super().__init__()
-        self.edges_direct = set()
-        
-    def add_edge_direct(self, start, end):
-        '''add directed edge'''
-        if set(start) != set() and set(start) != set():
-            direct_edge = [frozenset(start), frozenset(end)]
-            (self.edges_direct).add(tuple(direct_edge))
+        self.edges_direct: set = set()
+
+    def add_edge_direct(self, start, end) -> None:
+        start, end = frozenset(start), frozenset(end)
+        if start and end:
+            self.edges_direct.add((start, end))
         self.add_edge(start)
         self.add_edge(end)
-    
-class Multilayer(object):
-    
-    # init function to declare class variables
-    def __init__(self):
-        
-        # For layer
-        self.layers = []
 
-        # For edges
-        self.interlink = set()
+    def to_dihypergraph(self) -> DiHypergraph:
+        D = DiHypergraph()
+        for v in _sorted(self.vertices):
+            D.add_node(v)
+        for tail, head in self.edges_direct:
+            D.add_edge(tail, head)
+        return D
 
-    def add_graph(self: object, graph: object) -> None:
-        '''add graph'''
+
+class Multilayer:
+    """Multilayer hypergraph (legacy API): a list of layers plus inter-layer links."""
+
+    def __init__(self) -> None:
+        self.layers: list = []
+        self.interlink: set = set()
+
+    def add_graph(self, graph) -> None:
         self.layers.append(graph)
-        
-    def add_interlink(self: object, index_start: int, inter_edge: list) -> None:
-        '''add interlink'''
-        self.interlink.add(inter_edge)
-        
-    def number_of_layers(self: object) -> int:
-        '''return number of layers'''
+
+    def add_interlink(self, index_start: int, inter_edge) -> None:
+        """Record an inter-layer hyperedge originating in layer ``index_start``.
+
+        ``inter_edge`` is an iterable of ``(layer, vertex)`` pairs (or a
+        mapping ``{layer: vertices}``); it is stored as
+        ``(index_start, frozenset of (layer, vertex))``.
+        """
+        if isinstance(inter_edge, dict):
+            items = []
+            for layer, vs in inter_edge.items():
+                vs = vs if isinstance(vs, (list, tuple, set, frozenset)) else [vs]
+                items += [(layer, v) for v in vs]
+        else:
+            items = [tuple(x) if isinstance(x, (list, tuple)) else x for x in inter_edge]
+        self.interlink.add((int(index_start), frozenset(items)))
+
+    def number_of_layers(self) -> int:
         return len(self.layers)
+
+    def to_multilayer(self) -> MultilayerHypergraph:
+        M = MultilayerHypergraph()
+        for i, g in enumerate(self.layers):
+            M.add_layer(i, g.to_hypergraph() if isinstance(g, Create) else g)
+        return M

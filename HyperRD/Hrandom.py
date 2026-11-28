@@ -1,103 +1,66 @@
-# -*- coding: utf-8 -*-
-"""
-Created on Sat Jul 22 08:45:25 2023
+"""Legacy HyperRD 0.1 random generators; see :mod:`HyperRD.generators` for the modern API.
 
-@author: ASUS
+All functions now accept ``seed`` for reproducibility. In 0.1 probabilities
+were quantized to multiples of 1e-3 (``randint(1000)/1000 < p``), so e.g.
+``p = 0.0005`` behaved like ``p = 0.001``; Bernoulli draws are now exact.
 """
+
+from __future__ import annotations
+
+import itertools
+import random
 
 import numpy as np
-import random
-import itertools 
-from HyperRD.Hgraph import *
 
-def simple_matrix(n: int, m: int, p: float) -> object:
-    '''return a random hypergraph based on the generation of random incidence matrix'''
-    random_matrix = np.zeros((n, m))
-    for i in range(n):
-        for j in range(m):
-            if np.random.randint(1000, size=1)/1000 < p:
-                random_matrix[i][j] = 1
-    graph = Create()
-    graph.vertices = set(range(n))
-    graph.vertices_dict = graph.dict_of_vertices()
-    for j in range(m):
-        edge = []
-        for i in range(n):
-            if random_matrix[i][j] == 1:
-                edge.append(i)
-        graph.add_edge(edge)
-    graph.inci_matrix = graph.incidence_matrix()
-    return graph
+from .Hgraph import Create
+from .utils import RNGLike, check_rng
 
-def simple_bipartite(n: int, m: int, iteration: int, p: float) -> object:
-    '''return a random hypergraph based on the generation of bipartite graph'''
-    edges = [set()]*m
-    for k in range(iteration):
-        edge_index = random.choice(range(m))
-        edge = edges[edge_index].copy()
-        for i in range(n):
-            if np.random.randint(1000, size=1)/1000 < p:
-                edge.add(i)
-        edges[edge_index] = edge
-    graph = Create()
-    graph.vertices = set(range(n))
-    graph.vertices_dict = graph.dict_of_vertices()
-    for j in range(m):
-        graph.add_edge(edges[j])
-    graph.inci_matrix = graph.incidence_matrix()
-    return graph
+__all__ = ["simple_matrix", "simple_bipartite", "simple_powersets", "simple_order", "k_uniform",
+           "Create", "np", "random", "itertools"]
 
-def simple_powersets(n: int, p: float) -> object:
-    '''return a random hypergraph based on the generation of power set'''
-    def powerset(iterable):
-        "powerset([1,2,3]) --> () (1,) (2,) (3,) (1,2) (1,3) (2,3) (1,2,3)"
-        s = list(iterable)
-        return itertools.chain.from_iterable(itertools.combinations(s, r) for r in range(len(s)+1))
-    
-    edges = []
-    edges_possible = list(powerset(list(range(n))))
-    for edge in edges_possible:
-        if np.random.randint(1000, size=1)/1000 < p:
-            edges.append(edge)
-    graph = Create()
-    graph.vertices = set(range(n))
-    graph.vertices_dict = graph.dict_of_vertices()
-    for edge in edges:
-        graph.add_edge(edge)
-    graph.inci_matrix = graph.incidence_matrix()
-    return graph
 
-def k_uniform(n: int, k: int, p: float) -> object:
-    '''return a k-uniform random hypergraph'''
-    edges = []
-    edges_possible = [i for i in itertools.combinations(range(n), k)]
-    for edge in edges_possible:
-        if np.random.randint(1000, size=1)/1000 < p:
-            edges.append(edge)
-    graph = Create()
-    graph.vertices = set(range(n))
-    graph.vertices_dict = graph.dict_of_vertices()
-    for edge in edges:
-        graph.add_edge(edge)
-    graph.inci_matrix = graph.incidence_matrix()
-    return graph
+def _build(n: int, edges) -> Create:
+    g = Create()
+    g.vertices = set(range(n))
+    g.vertices_dict = g.dict_of_vertices()
+    for e in edges:
+        g.add_edge(e)
+    g.incidence_matrix()
+    return g
 
-def simple_order(n: int, d:int, p: float) -> object:
-    '''return a random hypergraph based on the generation of power set with order less than d'''
-    def powerset(iterable):
-        "powerset([1,2,3]) --> () (1,) (2,) (3,) (1,2) (1,3) (2,3) (1,2,3)"
-        s = list(iterable)
-        return itertools.chain.from_iterable(itertools.combinations(s, r) for r in range(2, d+1))
-    
-    edges = []
-    edges_possible = list(powerset(list(range(n))))
-    for edge in edges_possible:
-        if np.random.randint(1000, size=1)/1000 < p:
-            edges.append(edge)
-    graph = Create()
-    graph.vertices = set(range(n))
-    graph.vertices_dict = graph.dict_of_vertices()
-    for edge in edges:
-        graph.add_edge(edge)
-    graph.inci_matrix = graph.incidence_matrix()
-    return graph
+
+def simple_matrix(n: int, m: int, p: float, seed: RNGLike = None) -> Create:
+    """Random ``n x m`` incidence matrix with i.i.d. Bernoulli(p) entries (empty/duplicate columns dropped)."""
+    rng = check_rng(seed)
+    M = rng.random((n, m)) < p
+    return _build(n, (np.flatnonzero(M[:, j]).tolist() for j in range(m)))
+
+
+def simple_bipartite(n: int, m: int, iteration: int, p: float, seed: RNGLike = None) -> Create:
+    """``iteration`` rounds: pick a random edge slot and add each vertex to it w.p. ``p``."""
+    rng = check_rng(seed)
+    edges = [set() for _ in range(m)]
+    for _ in range(iteration):
+        j = int(rng.integers(m))
+        edges[j].update(np.flatnonzero(rng.random(n) < p).tolist())
+    return _build(n, edges)
+
+
+def simple_powersets(n: int, p: float, seed: RNGLike = None) -> Create:
+    """Each non-empty subset of the ``n`` vertices is an edge w.p. ``p`` (``2^n`` candidates)."""
+    rng = check_rng(seed)
+    cands = itertools.chain.from_iterable(itertools.combinations(range(n), r) for r in range(1, n + 1))
+    return _build(n, (c for c in cands if rng.random() < p))
+
+
+def simple_order(n: int, d: int, p: float, seed: RNGLike = None) -> Create:
+    """Each subset of size ``2..d`` is an edge w.p. ``p``."""
+    rng = check_rng(seed)
+    cands = itertools.chain.from_iterable(itertools.combinations(range(n), r) for r in range(2, d + 1))
+    return _build(n, (c for c in cands if rng.random() < p))
+
+
+def k_uniform(n: int, k: int, p: float, seed: RNGLike = None) -> Create:
+    """Each k-subset is an edge w.p. ``p``."""
+    rng = check_rng(seed)
+    return _build(n, (c for c in itertools.combinations(range(n), k) if rng.random() < p))

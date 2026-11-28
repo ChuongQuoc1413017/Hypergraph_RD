@@ -1,0 +1,30 @@
+site_name: HyperRD
+site_description: Random and dynamical hypergraph computation
+repo_url: https://github.com/ChuongQuoc1413017/Hypergraph_RD
+theme:
+  name: material
+  features: [navigation.sections, content.code.copy]
+plugins:
+  - search
+  - mkdocstrings:
+      handlers:
+        python:
+          options: { docstring_style: numpy, show_source: false, members_order: source }
+markdown_extensions:
+  - pymdownx.arithmatex: { generic: true }
+  - admonition
+  - tables
+nav:
+  - Home: index.md
+  - Tutorial: tutorial.md
+  - API:
+      - Core: api/core.md
+      - Linear algebra: api/linalg.md
+      - Algorithms: api/algorithms.md
+      - Generators: api/generators.md
+      - Metrics & centrality: api/metrics.md
+      - Dynamics: api/dynamics.md
+      - Analysis: api/analysis.md
+      - I/O & interoperability: api/io.md
+      - Legacy 0.1 API: api/legacy.md
+  - Publication roadmap: PUBLICATION_ROADMAP.md

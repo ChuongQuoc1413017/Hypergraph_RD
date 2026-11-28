@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use HyperRD, please cite it as below."
+title: "HyperRD: random and dynamical hypergraph computation"
+version: 0.2.0
+type: software
+authors:
+  - family-names: Nguyen
+    given-names: Quoc Chuong
+  - family-names: Le
+    given-names: Trung Kien
+repository-code: "https://github.com/ChuongQuoc1413017/Hypergraph_RD"
+keywords:
+  - hypergraph
+  - higher-order networks
+  - contagion
+  - synchronization
+  - early warning signals
+# TODO(authors): add `license:`, ORCID iDs, and a Zenodo DOI (`doi:`) once archived.
+preferred-citation:
+  type: article
+  title: "Toward a comprehensive simulation framework for hypergraphs: a Python-based approach"
+  authors:
+    - family-names: Nguyen
+      given-names: Quoc Chuong
+    - family-names: Le
+      given-names: Trung Kien
+  year: 2024
+  journal: "arXiv preprint"
+  identifiers:
+    - type: other
+      value: "arXiv:2401.03917"
