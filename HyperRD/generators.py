@@ -19,16 +19,16 @@ from .core import Hypergraph
 from .utils import RNGLike, check_rng
 
 __all__ = [
-    "uniform_erdos_renyi",
-    "uniform_random_hypergraph",
-    "random_hypergraph",
-    "random_simplicial_complex",
-    "rsc_probabilities",
-    "chung_lu_hypergraph",
-    "configuration_model",
+    "erdos_renyi",
+    "uniform",
+    "random",
+    "simplicial",
+    "simplicial_probabilities",
+    "chung_lu",
+    "configuration",
     "edge_swap",
-    "stochastic_block_model",
-    "preferential_attachment_hypergraph",
+    "sbm",
+    "preferential_attachment",
 ]
 
 _ENUMERATE_LIMIT = 200_000
@@ -94,7 +94,7 @@ def _uniform_layer(n: int, k: int, p: float, rng: np.random.Generator) -> list[t
     return _sample_subsets(n, k, count, rng)
 
 
-def uniform_erdos_renyi(n: int, k: int, p: float, seed: RNGLike = None) -> Hypergraph:
+def erdos_renyi(n: int, k: int, p: float, seed: RNGLike = None) -> Hypergraph:
     """k-uniform Erdős–Rényi hypergraph ``H_k(n, p)``: each k-subset is an edge w.p. ``p``."""
     rng = check_rng(seed)
     H = Hypergraph(nodes=range(n), name=f"ER_{k}({n},{p})")
@@ -102,7 +102,7 @@ def uniform_erdos_renyi(n: int, k: int, p: float, seed: RNGLike = None) -> Hyper
     return H
 
 
-def uniform_random_hypergraph(n: int, k: int, m: int, seed: RNGLike = None) -> Hypergraph:
+def uniform(n: int, k: int, m: int, seed: RNGLike = None) -> Hypergraph:
     """k-uniform hypergraph with exactly ``m`` distinct edges chosen uniformly (``H_k(n, m)``)."""
     rng = check_rng(seed)
     total = math.comb(n, k)
@@ -117,10 +117,10 @@ def uniform_random_hypergraph(n: int, k: int, m: int, seed: RNGLike = None) -> H
     return H
 
 
-def random_hypergraph(n: int, ps: Mapping[int, float], seed: RNGLike = None) -> Hypergraph:
+def random(n: int, ps: Mapping[int, float], seed: RNGLike = None) -> Hypergraph:
     """Non-uniform Erdős–Rényi hypergraph: k-edges appear independently with ``ps[k]``.
 
-    Example: ``random_hypergraph(100, {2: 0.05, 3: 1e-3})``.
+    Example: ``random(100, {2: 0.05, 3: 1e-3})``.
     """
     rng = check_rng(seed)
     H = Hypergraph(nodes=range(n), name=f"ER({n})")
@@ -129,7 +129,7 @@ def random_hypergraph(n: int, ps: Mapping[int, float], seed: RNGLike = None) -> 
     return H
 
 
-def rsc_probabilities(n: int, k1: float, k2: float) -> tuple[float, float]:
+def simplicial_probabilities(n: int, k1: float, k2: float) -> tuple[float, float]:
     """Edge/triangle probabilities of the Iacopini et al. (2019) random simplicial complex.
 
     Returns ``(p1, p2)`` giving expected pairwise degree ``k1`` and expected
@@ -143,17 +143,33 @@ def rsc_probabilities(n: int, k1: float, k2: float) -> tuple[float, float]:
     return p1, p2
 
 
-def random_simplicial_complex(
-    n: int, p1: float, p2: float, seed: RNGLike = None, *, include_faces: bool = True
+def simplicial(
+    n: int,
+    p1: float | None = None,
+    p2: float | None = None,
+    seed: RNGLike = None,
+    *,
+    k1: float | None = None,
+    k2: float | None = None,
+    include_faces: bool = True,
 ) -> Hypergraph:
     """Random simplicial complex model of Iacopini, Petri, Barrat & Latora (Nat. Commun. 2019).
 
     Triangles (2-simplices) appear independently with probability ``p2`` and
     links with probability ``p1``. With ``include_faces=True`` the three
     links bounding each triangle are added as well (downward closure), so
-    the result is a genuine simplicial complex. Use :func:`rsc_probabilities`
-    to target mean degrees ``<k1>, <k2>``.
+    the result is a genuine simplicial complex. Instead of ``(p1, p2)`` one may
+    give the target mean pairwise degree ``k1`` and mean number of triangles
+    per node ``k2``; they are converted with :func:`simplicial_probabilities`.
+
+    >>> H = simplicial(1000, k1=20, k2=6, seed=1)
     """
+    if k1 is not None or k2 is not None:
+        if p1 is not None or p2 is not None or k1 is None or k2 is None:
+            raise ValueError("give either (p1, p2) or (k1, k2)")
+        p1, p2 = simplicial_probabilities(n, k1, k2)
+    elif p1 is None or p2 is None:
+        raise ValueError("give either (p1, p2) or (k1, k2)")
     rng = check_rng(seed)
     H = Hypergraph(nodes=range(n), name=f"RSC({n},{p1:.3g},{p2:.3g})")
     links = set(_uniform_layer(n, 2, p1, rng))
@@ -166,7 +182,7 @@ def random_simplicial_complex(
     return H
 
 
-def chung_lu_hypergraph(
+def chung_lu(
     node_degrees: Sequence[float], edge_sizes: Sequence[float], seed: RNGLike = None
 ) -> Hypergraph:
     """Bipartite Chung–Lu hypergraph (Aksoy, Kolda & Pinar, J. Complex Netw. 2017).
@@ -189,7 +205,7 @@ def chung_lu_hypergraph(
     return H
 
 
-def configuration_model(
+def configuration(
     node_degrees: Sequence[int],
     edge_sizes: Sequence[int],
     seed: RNGLike = None,
@@ -277,7 +293,7 @@ def edge_swap(
     return S
 
 
-def stochastic_block_model(
+def sbm(
     block_sizes: Sequence[int],
     p_in: Mapping[int, float],
     p_out: Mapping[int, float],
@@ -318,7 +334,7 @@ def stochastic_block_model(
     return H
 
 
-def preferential_attachment_hypergraph(
+def preferential_attachment(
     n: int,
     edge_size: int | Sequence[int] = 3,
     edges_per_step: int = 1,
@@ -354,3 +370,15 @@ def preferential_attachment_hypergraph(
             deg[others] += 1
             deg[v] += 1
     return H
+
+
+# Long names of HyperRD 0.2.0 (also exported at package level), kept as aliases.
+uniform_erdos_renyi = erdos_renyi
+uniform_random_hypergraph = uniform
+random_hypergraph = random
+random_simplicial_complex = simplicial
+rsc_probabilities = simplicial_probabilities
+chung_lu_hypergraph = chung_lu
+configuration_model = configuration
+stochastic_block_model = sbm
+preferential_attachment_hypergraph = preferential_attachment

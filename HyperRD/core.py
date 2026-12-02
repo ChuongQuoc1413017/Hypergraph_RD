@@ -36,6 +36,16 @@ def _as_members(members: Iterable[Node]) -> frozenset:
     return frozenset(members)
 
 
+def _ordered_members(members: Iterable[Node]) -> tuple[frozenset, list]:
+    """Member set plus the members in the order given (first occurrence), so that new nodes are
+    registered in a reproducible order: iterating a frozenset of strings depends on the per-process
+    hash seed."""
+    if isinstance(members, (str, bytes)):
+        _as_members(members)  # raises
+    seq = list(dict.fromkeys(members))
+    return frozenset(seq), seq
+
+
 class Hypergraph:
     """Undirected, edge-weighted hypergraph with optional multi-edges.
 
@@ -179,14 +189,14 @@ class Hypergraph:
         distinct ids; use :func:`HyperRD.algorithms.remove_duplicate_edges` to
         obtain a simple hypergraph.
         """
-        mem = _as_members(members)
+        mem, seq = _ordered_members(members)
         if not mem:
             raise ValueError("Empty hyperedges are not allowed")
         if id is None:
             id = self._new_id()
         elif id in self._edges:
             raise KeyError(f"Edge id {id!r} already exists")
-        for n in mem:
+        for n in seq:
             if n not in self._node_attrs:
                 self._node_attrs[n] = {}
                 self._memberships[n] = set()
@@ -207,11 +217,11 @@ class Hypergraph:
         node_attrs, memb, E, EA = self._node_attrs, self._memberships, self._edges, self._edge_attrs
         ids = []
         for e, w in zip(edges, ws):
-            mem = _as_members(e)
+            mem, seq = _ordered_members(e)
             if not mem:
                 raise ValueError("Empty hyperedges are not allowed")
             eid = self._new_id()
-            for n in mem:
+            for n in seq:
                 s = memb.get(n)
                 if s is None:
                     node_attrs[n] = {}

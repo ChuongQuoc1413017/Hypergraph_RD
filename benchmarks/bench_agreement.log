@@ -1,0 +1,83 @@
+T1 ER (sizes 2-5) {'nodes': 2000, 'edges': 9999, 'sizes': [2, 3, 4, 5]}
+  degree                         HyperRD      diff=0 t=0.0001s 
+  degree                         XGI          diff=0 t=0.0001s 
+  degree                         Hypergraphx  diff=0 t=0.0015s 
+  degree                         HyperNetX    diff=0 t=0.0002s 
+  components                     HyperRD      diff=0 t=0.0013s 1 components
+  components                     XGI          diff=0 t=0.0120s identical partition
+  components                     Hypergraphx  diff=0 t=0.0123s identical partition
+  components                     HyperNetX    diff=0 t=0.0007s identical partition
+  adjacency                      HyperRD      diff=0 t=0.0038s 
+  adjacency                      XGI          diff=0 t=0.0101s 
+  adjacency                      Hypergraphx  diff=0 t=0.0150s 
+  normalized Laplacian           HyperRD      diff=0 t=0.0060s 
+  normalized Laplacian           XGI          diff=2.22e-16 t=0.0176s 
+  multiorder Laplacian           HyperRD      diff=0 t=0.0079s 
+  multiorder Laplacian           XGI          diff=0 t=0.0418s 
+  multiorder Laplacian           Hypergraphx  diff=0 t=0.0788s 
+  clique eigenvector centrality  HyperRD      diff=0 t=0.0044s 
+  clique eigenvector centrality  XGI          diff=1.52e-18 t=0.0236s 
+  clique eigenvector centrality  Hypergraphx  diff=nan t=nans requires a uniform hypergraph
+T2 simplicial complex {'nodes': 2000, 'edges': 23951, 'sizes': [2, 3]}
+  degree                         HyperRD      diff=0 t=0.0001s 
+  degree                         XGI          diff=0 t=0.0001s 
+  degree                         Hypergraphx  diff=0 t=0.0018s 
+  degree                         HyperNetX    diff=0 t=0.0002s 
+  components                     HyperRD      diff=0 t=0.0015s 1 components
+  components                     XGI          diff=0 t=0.0097s identical partition
+  components                     Hypergraphx  diff=0 t=0.0087s identical partition
+  components                     HyperNetX    diff=0 t=0.0007s identical partition
+  adjacency                      HyperRD      diff=0 t=0.0026s 
+  adjacency                      XGI          diff=0 t=0.0120s 
+  adjacency                      Hypergraphx  diff=0 t=0.0233s 
+  normalized Laplacian           HyperRD      diff=0 t=0.0034s 
+  normalized Laplacian           XGI          diff=6.66e-16 t=0.0247s 
+  multiorder Laplacian           HyperRD      diff=0 t=0.0056s 
+  multiorder Laplacian           XGI          diff=0 t=0.0511s 
+  multiorder Laplacian           Hypergraphx  diff=0 t=0.0979s 
+  clique eigenvector centrality  HyperRD      diff=0 t=0.0040s 
+  clique eigenvector centrality  XGI          diff=5.53e-14 t=0.0222s 
+  clique eigenvector centrality  Hypergraphx  diff=nan t=nans requires a uniform hypergraph
+T3 3-uniform {'nodes': 1999, 'edges': 6000, 'sizes': [3]}
+  degree                         HyperRD      diff=0 t=0.0000s 
+  degree                         XGI          diff=0 t=0.0001s 
+  degree                         Hypergraphx  diff=0 t=0.0011s 
+  degree                         HyperNetX    diff=0 t=0.0002s 
+  components                     HyperRD      diff=0 t=0.0007s 1 components
+  components                     XGI          diff=0 t=0.0055s identical partition
+  components                     Hypergraphx  diff=0 t=0.0057s identical partition
+  components                     HyperNetX    diff=0 t=0.0007s identical partition
+  adjacency                      HyperRD      diff=0 t=0.0013s 
+  adjacency                      XGI          diff=0 t=0.0046s 
+  adjacency                      Hypergraphx  diff=0 t=0.0078s 
+  normalized Laplacian           HyperRD      diff=0 t=0.0029s 
+  normalized Laplacian           XGI          diff=0 t=0.0087s 
+  multiorder Laplacian           HyperRD      diff=0 t=0.0018s 
+  multiorder Laplacian           XGI          diff=0 t=0.0141s 
+  multiorder Laplacian           Hypergraphx  diff=0 t=0.0346s 
+  clique eigenvector centrality  HyperRD      diff=0 t=0.0022s 
+  clique eigenvector centrality  XGI          diff=5.49e-14 t=0.0112s 
+  clique eigenvector centrality  Hypergraphx  diff=2.3e-10 t=0.0190s 
+  H-eigenvector centrality       HyperRD      diff=0 t=0.0055s 
+  H-eigenvector centrality       XGI          diff=2.18e-13 t=4.9139s 
+  H-eigenvector centrality       Hypergraphx  diff=8.98e-12 t=0.4716s 
+T4 Chung-Lu {'nodes': 1986, 'edges': 3620, 'sizes': [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]}
+  degree                         HyperRD      diff=0 t=0.0000s 
+  degree                         XGI          diff=0 t=0.0001s 
+  degree                         Hypergraphx  diff=0 t=0.0010s 
+  degree                         HyperNetX    diff=0 t=0.0002s 
+  components                     HyperRD      diff=0 t=0.0007s 1 components
+  components                     XGI          diff=0 t=0.0071s identical partition
+  components                     Hypergraphx  diff=0 t=0.0074s identical partition
+  components                     HyperNetX    diff=0 t=0.0013s identical partition
+  adjacency                      HyperRD      diff=0 t=0.0021s 
+  adjacency                      XGI          diff=0 t=0.0051s 
+  adjacency                      Hypergraphx  diff=0 t=0.0066s 
+  normalized Laplacian           HyperRD      diff=0 t=0.0022s 
+  normalized Laplacian           XGI          diff=2.22e-16 t=0.0083s 
+  multiorder Laplacian           HyperRD      diff=0 t=0.0095s 
+  multiorder Laplacian           XGI          diff=0 t=0.0325s 
+  multiorder Laplacian           Hypergraphx  diff=0 t=0.0861s 
+  clique eigenvector centrality  HyperRD      diff=0 t=0.0028s 
+  clique eigenvector centrality  XGI          diff=4.81e-17 t=0.0135s 
+  clique eigenvector centrality  Hypergraphx  diff=nan t=nans requires a uniform hypergraph

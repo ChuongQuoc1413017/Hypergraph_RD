@@ -13,23 +13,23 @@ from scipy.sparse import csgraph
 from .core import Hypergraph
 
 __all__ = [
-    "connected_components",
-    "number_connected_components",
+    "components",
+    "n_components",
     "is_connected",
     "node_connected",
-    "largest_connected_component",
+    "largest_component",
     "s_line_graph",
-    "s_connected_components",
+    "s_components",
     "s_distance",
     "s_diameter",
     "distance_matrix",
     "diameter",
     "remove_duplicate_edges",
     "remove_singleton_edges",
-    "reduced_hypergraph",
+    "reduced",
     "k_core",
-    "clique_expansion",
-    "star_expansion",
+    "clique",
+    "star",
     "line_graph",
     "line_expansion",
 ]
@@ -46,7 +46,7 @@ def _node_labels(H: Hypergraph) -> np.ndarray:
     return labels[:n]
 
 
-def connected_components(H: Hypergraph) -> list[set]:
+def components(H: Hypergraph) -> list[set]:
     """Connected components as node sets, largest first (isolated nodes are singletons)."""
     if H.num_nodes == 0:
         return []
@@ -58,14 +58,14 @@ def connected_components(H: Hypergraph) -> list[set]:
     return sorted(comps.values(), key=len, reverse=True)
 
 
-def number_connected_components(H: Hypergraph) -> int:
-    return len(connected_components(H))
+def n_components(H: Hypergraph) -> int:
+    return len(components(H))
 
 
 def is_connected(H: Hypergraph) -> bool:
     if H.num_nodes == 0:
         raise ValueError("Connectivity is undefined for the null hypergraph")
-    return number_connected_components(H) == 1
+    return n_components(H) == 1
 
 
 def node_connected(H: Hypergraph, u: Hashable, v: Hashable) -> bool:
@@ -77,8 +77,8 @@ def node_connected(H: Hypergraph, u: Hashable, v: Hashable) -> bool:
     return bool(labels[idx[u]] == labels[idx[v]])
 
 
-def largest_connected_component(H: Hypergraph) -> Hypergraph:
-    comps = connected_components(H)
+def largest_component(H: Hypergraph) -> Hypergraph:
+    comps = components(H)
     return H.subhypergraph(comps[0]) if comps else Hypergraph()
 
 
@@ -100,7 +100,7 @@ def s_line_graph(H: Hypergraph, s: int = 1, weighted: bool = False) -> sp.csr_ar
     return C
 
 
-def s_connected_components(H: Hypergraph, s: int = 1, return_nodes: bool = False) -> list[set]:
+def s_components(H: Hypergraph, s: int = 1, return_nodes: bool = False) -> list[set]:
     """s-connected components (edge sets, or the nodes they cover), largest first.
 
     Edges smaller than ``s`` cannot be s-adjacent to anything and are excluded,
@@ -170,7 +170,7 @@ def remove_singleton_edges(H: Hypergraph) -> Hypergraph:
     return S
 
 
-def reduced_hypergraph(H: Hypergraph) -> Hypergraph:
+def reduced(H: Hypergraph) -> Hypergraph:
     """Simple (Sperner) reduction: drop duplicate edges and edges contained in another edge.
 
     This is the ``simple_reduction`` of the original HyperRD, re-implemented in
@@ -208,7 +208,7 @@ def k_core(H: Hypergraph, k: int) -> Hypergraph:
 # ---------------------------------------------------------------------- #
 # Graph expansions (Dai & Gao, *Hypergraph Computation*, ch. 2)
 # ---------------------------------------------------------------------- #
-def clique_expansion(H: Hypergraph, weighted: bool = False) -> nx.Graph:
+def clique(H: Hypergraph, weighted: bool = False) -> nx.Graph:
     """Graph on the same nodes with an edge between every pair sharing a hyperedge.
 
     With ``weighted=True`` the ``weight`` attribute counts (weighted) shared edges.
@@ -225,7 +225,7 @@ def clique_expansion(H: Hypergraph, weighted: bool = False) -> nx.Graph:
     return G
 
 
-def star_expansion(H: Hypergraph) -> nx.Graph:
+def star(H: Hypergraph) -> nx.Graph:
     """Bipartite node-edge graph. Edge vertices are labelled ``("edge", id)``."""
     G = nx.Graph()
     G.add_nodes_from(H.nodes, bipartite=0)
@@ -263,3 +263,13 @@ def line_expansion(H: Hypergraph) -> nx.Graph:
         verts = [(v, e) for e in H.memberships(v)]
         G.add_edges_from(itertools.combinations(verts, 2))
     return G
+
+
+# Long names of HyperRD 0.2.0 (also exported at package level), kept as aliases.
+connected_components = components
+number_connected_components = n_components
+largest_connected_component = largest_component
+s_connected_components = s_components
+reduced_hypergraph = reduced
+clique_expansion = clique
+star_expansion = star

@@ -24,19 +24,19 @@ import scipy.sparse.linalg as spla
 from .core import Hypergraph
 
 __all__ = [
-    "incidence_matrix",
-    "adjacency_matrix",
-    "degree_matrix",
+    "incidence",
+    "adjacency",
+    "degree",
     "laplacian",
     "normalized_laplacian",
     "generalized_laplacian",
     "multiorder_laplacian",
-    "laplacian_spectrum",
+    "spectrum",
     "algebraic_connectivity",
 ]
 
 
-def incidence_matrix(H: Hypergraph, weighted: bool = False) -> sp.csr_array:
+def incidence(H: Hypergraph, weighted: bool = False) -> sp.csr_array:
     return H.incidence_matrix(weighted=weighted)
 
 
@@ -45,7 +45,7 @@ def _edge_mask(H: Hypergraph, size: int | None) -> np.ndarray:
     return np.ones(sizes.shape, bool) if size is None else sizes == size
 
 
-def adjacency_matrix(
+def adjacency(
     H: Hypergraph, *, weighted: bool = False, size: int | None = None, binary: bool = False
 ) -> sp.csr_array:
     """Clique-expansion adjacency: ``A_ij`` = (weighted) number of edges containing ``i`` and ``j``.
@@ -70,7 +70,7 @@ def adjacency_matrix(
     return A
 
 
-def degree_matrix(H: Hypergraph, weighted: bool = False) -> sp.dia_array:
+def degree(H: Hypergraph, weighted: bool = False) -> sp.dia_array:
     return sp.diags_array(H.degree_array(weighted=weighted))
 
 
@@ -109,7 +109,7 @@ def laplacian(H: Hypergraph, kind: str = "combinatorial", weighted: bool = True)
     B = H.incidence_matrix()
     w = H.edge_weights() if weighted else np.ones(H.num_edges)
     if kind == "clique":
-        A = adjacency_matrix(H, weighted=weighted)
+        A = adjacency(H, weighted=weighted)
         return sp.csr_array(sp.diags_array(np.asarray(A.sum(axis=1)).ravel()) - A)
     dv = B @ w
     M = B @ sp.diags_array(w / H.edge_sizes()) @ B.T
@@ -130,7 +130,7 @@ def generalized_laplacian(H: Hypergraph, order: int) -> sp.csr_array:
     """
     if order < 1:
         raise ValueError("order must be >= 1")
-    A = adjacency_matrix(H, size=order + 1)
+    A = adjacency(H, size=order + 1)
     K = np.asarray(H.incidence_matrix() @ _edge_mask(H, order + 1).astype(float)).ravel()
     return sp.csr_array(sp.diags_array(order * K) - A)
 
@@ -158,7 +158,7 @@ def multiorder_laplacian(
     return sp.csr_array(L)
 
 
-def laplacian_spectrum(L: sp.sparray | np.ndarray, k: int | None = None, which: str = "SA") -> np.ndarray:
+def spectrum(L: sp.sparray | np.ndarray, k: int | None = None, which: str = "SA") -> np.ndarray:
     """Eigenvalues of a symmetric Laplacian, ascending.
 
     Dense ``eigh`` is used for ``n <= 2000`` or when ``k`` is None; otherwise
@@ -179,5 +179,12 @@ def algebraic_connectivity(H: Hypergraph, kind: str = "normalized") -> float:
 
     if H.num_nodes < 2 or not is_connected(H):
         return 0.0
-    vals = laplacian_spectrum(laplacian(H, kind=kind), k=2)
+    vals = spectrum(laplacian(H, kind=kind), k=2)
     return float(max(vals[1], 0.0))
+
+
+# Long names of HyperRD 0.2.0 (also exported at package level), kept as aliases.
+incidence_matrix = incidence
+adjacency_matrix = adjacency
+degree_matrix = degree
+laplacian_spectrum = spectrum

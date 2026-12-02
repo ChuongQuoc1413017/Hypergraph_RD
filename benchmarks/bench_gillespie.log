@@ -1,0 +1,13 @@
+A n=  1000 m=  11941    20.1 us/event (linear 20.2, tree 38.2)
+A n=  3000 m=  35943    25.2 us/event (linear 24.9, tree 42.1)
+A n= 10000 m= 119803    46.6 us/event (linear 42.1, tree 46.4)
+A n= 30000 m= 359351    50.0 us/event (linear 91.9, tree 50.2)
+A n=100000 m=1200015    58.5 us/event (linear 270.4, tree 58.4)
+B {'n': 1000, 'run': 0, 'hyperrd_seconds': 0.0102, 'hyperrd_events': 340, 'hyperrd_prevalence': 0.366, 'hypernetx_seconds': 4.2772, 'hypernetx_events': 344, 'hypernetx_prevalence': 0.362, 'hyperrd_ms_per_event': 0.0299, 'hypernetx_ms_per_event': 12.4338}
+B {'n': 1000, 'run': 1, 'hyperrd_seconds': 0.0097, 'hyperrd_events': 387, 'hyperrd_prevalence': 0.325, 'hypernetx_seconds': 2.8713, 'hypernetx_events': 344, 'hypernetx_prevalence': 0.336, 'hyperrd_ms_per_event': 0.0251, 'hypernetx_ms_per_event': 8.3469}
+B {'n': 1000, 'run': 2, 'hyperrd_seconds': 0.0092, 'hyperrd_events': 365, 'hyperrd_prevalence': 0.353, 'hypernetx_seconds': 2.7695, 'hypernetx_events': 407, 'hypernetx_prevalence': 0.373, 'hyperrd_ms_per_event': 0.0251, 'hypernetx_ms_per_event': 6.8048}
+B mean-field 1000 0.3315583719133252
+B {'n': 3000, 'run': 0, 'hyperrd_seconds': 0.0356, 'hyperrd_events': 1028, 'hyperrd_prevalence': 0.344, 'hypernetx_seconds': 30.2585, 'hypernetx_events': 1049, 'hypernetx_prevalence': 0.3483, 'hyperrd_ms_per_event': 0.0347, 'hypernetx_ms_per_event': 28.8451}
+B {'n': 3000, 'run': 1, 'hyperrd_seconds': 0.0331, 'hyperrd_events': 1105, 'hyperrd_prevalence': 0.3457, 'hypernetx_seconds': 25.235, 'hypernetx_events': 1132, 'hypernetx_prevalence': 0.3447, 'hyperrd_ms_per_event': 0.03, 'hypernetx_ms_per_event': 22.2924}
+B {'n': 3000, 'run': 2, 'hyperrd_seconds': 0.032, 'hyperrd_events': 1086, 'hyperrd_prevalence': 0.3313, 'hypernetx_seconds': 23.5112, 'hypernetx_events': 1199, 'hypernetx_prevalence': 0.3577, 'hyperrd_ms_per_event': 0.0295, 'hypernetx_ms_per_event': 19.609}
+B mean-field 3000 0.3319412405754374

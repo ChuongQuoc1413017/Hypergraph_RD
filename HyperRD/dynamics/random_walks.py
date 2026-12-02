@@ -28,12 +28,12 @@ from ..utils import RNGLike, check_rng
 
 __all__ = [
     "transition_matrix",
-    "stationary_distribution",
-    "mean_first_passage_times",
+    "stationary",
+    "mfpt",
     "spectral_gap",
     "relaxation_time",
     "entropy_rate",
-    "simulate_random_walk",
+    "simulate",
 ]
 
 
@@ -57,7 +57,7 @@ def transition_matrix(H: Hypergraph, kind: str = "zhou", weighted: bool = True) 
     return _row_normalize_with_self_loops(sp.csr_array(M))
 
 
-def stationary_distribution(P: sp.sparray | np.ndarray, tol: float = 1e-13, max_iter: int = 100_000) -> np.ndarray:
+def stationary(P: sp.sparray | np.ndarray, tol: float = 1e-13, max_iter: int = 100_000) -> np.ndarray:
     """Stationary distribution ``pi P = pi`` (power iteration on the lazy chain).
 
     The lazy chain ``(I + P) / 2`` has the same stationary distribution and is
@@ -76,7 +76,7 @@ def stationary_distribution(P: sp.sparray | np.ndarray, tol: float = 1e-13, max_
     return pi
 
 
-def mean_first_passage_times(P: sp.sparray | np.ndarray) -> np.ndarray:
+def mfpt(P: sp.sparray | np.ndarray) -> np.ndarray:
     """Matrix ``M[i, j]`` of expected hitting times from ``i`` to ``j`` (``M[i, i]`` = return time).
 
     Uses the fundamental matrix ``Z = (I - P + 1 pi^T)^{-1}`` (Kemeny & Snell):
@@ -85,7 +85,7 @@ def mean_first_passage_times(P: sp.sparray | np.ndarray) -> np.ndarray:
     """
     Pd = P.toarray() if sp.issparse(P) else np.asarray(P, float)
     n = Pd.shape[0]
-    pi = stationary_distribution(Pd)
+    pi = stationary(Pd)
     Z = np.linalg.inv(np.eye(n) - Pd + np.outer(np.ones(n), pi))
     M = (np.diag(Z)[None, :] - Z) / pi[None, :]
     M[np.diag_indices(n)] = 1.0 / pi
@@ -107,7 +107,7 @@ def relaxation_time(P: sp.sparray | np.ndarray) -> float:
 def entropy_rate(P: sp.sparray | np.ndarray, base: float = 2.0) -> float:
     """Entropy rate ``h = -sum_i pi_i sum_j P_ij log P_ij`` of the stationary walk."""
     P = sp.csr_array(P)
-    pi = stationary_distribution(P)
+    pi = stationary(P)
     Pc = P.tocoo()
     p = Pc.data
     contrib = np.zeros_like(p)
@@ -117,7 +117,7 @@ def entropy_rate(P: sp.sparray | np.ndarray, base: float = 2.0) -> float:
     return h / np.log(base)
 
 
-def simulate_random_walk(
+def simulate(
     H: Hypergraph, start: Hashable, n_steps: int, kind: str = "zhou", seed: RNGLike = None
 ) -> list:
     """Sample a trajectory of ``n_steps`` moves starting at node ``start``."""
@@ -136,3 +136,9 @@ def simulate_random_walk(
         i = int(j)
         path.append(nodes[i])
     return path
+
+
+# Long names of HyperRD 0.2.0 (also exported at package level), kept as aliases.
+stationary_distribution = stationary
+mean_first_passage_times = mfpt
+simulate_random_walk = simulate

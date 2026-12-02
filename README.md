@@ -10,16 +10,37 @@ entropy, and early-warning signals of critical transitions.
 import HyperRD as hrd
 
 # Random simplicial complex of Iacopini et al. (2019): <k1> = 20 links, <kΔ> = 6 triangles per node
-H = hrd.random_simplicial_complex(1000, *hrd.rsc_probabilities(1000, k1=20, k2=6), seed=1)
+H = hrd.generators.simplicial(1000, k1=20, k2=6, seed=1)
 
 # Simplicial SIS contagion: pairwise + collective triadic infection
-res = hrd.simulate_sis(H, beta={2: 0.002, 3: 0.02}, mu=0.05, infection="collective",
-                       method="discrete", initial_infected=0.4, t_max=500, seed=1)
+res = hrd.contagion.sis(H, beta={2: 0.002, 3: 0.02}, mu=0.05, infection="collective",
+                        method="discrete", initial_infected=0.4, t_max=500, seed=1)
 
 # Critical-slowing-down indicators with surrogate significance tests
-ews = hrd.early_warning_signals(res.prevalence, n_surrogates=199, seed=1)
+ews = hrd.ews.signals(res.prevalence, n_surrogates=199, seed=1)
 print(ews.summary())
 ```
+
+## API at a glance
+
+Functions are called as `hrd.<module>.<function>`, so that each call names the part of the library
+(and of the accompanying paper) it belongs to:
+
+| Module | Examples |
+|---|---|
+| `hrd.generators` | `simplicial`, `uniform`, `erdos_renyi`, `chung_lu`, `sbm`, `configuration`, `edge_swap` |
+| `hrd.linalg` | `incidence`, `adjacency`, `laplacian`, `generalized_laplacian`, `multiorder_laplacian`, `spectrum` |
+| `hrd.algorithms` | `components`, `s_components`, `s_distance`, `k_core`, `clique`, `star`, `line_graph` |
+| `hrd.metrics`, `hrd.centrality` | `summary`, `degree_assortativity`; `h_eigenvector`, `nonlinear_eigenvector`, `pagerank` |
+| `hrd.walks` | `transition_matrix`, `stationary`, `mfpt`, `entropy_rate`, `simulate` |
+| `hrd.contagion` | `sis`, `sir`, `mean_field_sis`, `mean_field_sir`, `threshold`, `ensemble` |
+| `hrd.sync`, `hrd.consensus` | `kuramoto`, `sweep`, `order_parameter`; `nonlinear` |
+| `hrd.schelling` | `Model` |
+| `hrd.ews`, `hrd.info` | `signals`, `rolling`, `detrend`; `entropy`, `mi`, `lagged_mi`, `te` |
+| `hrd.io`, `hrd.convert` | `read_hif`, `write_hif`; `to_xgi`, `to_hypernetx`, `to_hypergraphx`, `to_networkx` |
+
+The long flat names of version 0.2.0 (`hrd.simulate_sis`, `hrd.random_simplicial_complex`, ...) are
+kept as aliases of the same functions.
 
 ## Installation
 
@@ -49,7 +70,7 @@ are exactly reproducible.
 
 ## Validation and reproducibility
 
-`tests/` (97 tests, 91% line coverage) checks the library against analytical results and published findings:
+`tests/` (177 tests, 99% line coverage) checks the library against analytical results and published findings:
 
 * Laplacian null spaces, spectra and row sums; Zhou-walk stationary distribution `π ∝ d`;
   mean first-passage times on complete hypergraphs; clustering and components versus NetworkX.

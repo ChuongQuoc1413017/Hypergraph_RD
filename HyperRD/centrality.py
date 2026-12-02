@@ -23,10 +23,10 @@ from .core import Hypergraph
 from .linalg import adjacency_matrix
 
 __all__ = [
-    "degree_centrality",
-    "clique_eigenvector_centrality",
-    "h_eigenvector_centrality",
-    "nonlinear_eigenvector_centrality",
+    "degree",
+    "clique_eigenvector",
+    "h_eigenvector",
+    "nonlinear_eigenvector",
     "pagerank",
 ]
 
@@ -35,18 +35,18 @@ def _as_dict(H: Hypergraph, x: np.ndarray) -> dict:
     return dict(zip(H.nodes, np.asarray(x, float).tolist()))
 
 
-def degree_centrality(H: Hypergraph, weighted: bool = False) -> dict:
+def degree(H: Hypergraph, weighted: bool = False) -> dict:
     k = H.degree_array(weighted=weighted)
     return _as_dict(H, k / k.max() if k.size and k.max() > 0 else k)
 
 
-def clique_eigenvector_centrality(H: Hypergraph, weighted: bool = True) -> dict:
+def clique_eigenvector(H: Hypergraph, weighted: bool = True) -> dict:
     """Leading eigenvector of the (weighted) clique adjacency, normalized to sum 1."""
     A = adjacency_matrix(H, weighted=weighted)
     n = A.shape[0]
     if n == 0:
         return {}
-    if n <= 2000:
+    if n <= 200:  # dense eigendecomposition is O(n^3): use Lanczos beyond small sizes
         vals, vecs = np.linalg.eigh(A.toarray())
         v = vecs[:, -1]
     else:
@@ -56,7 +56,7 @@ def clique_eigenvector_centrality(H: Hypergraph, weighted: bool = True) -> dict:
     return _as_dict(H, v / v.sum() if v.sum() > 0 else v)
 
 
-def h_eigenvector_centrality(H: Hypergraph, max_iter: int = 1000, tol: float = 1e-10) -> dict:
+def h_eigenvector(H: Hypergraph, max_iter: int = 1000, tol: float = 1e-10) -> dict:
     """H-eigenvector centrality of a k-uniform hypergraph (Benson 2019).
 
     Solves ``T x^{k-1} = lambda x^{[k-1]}`` where
@@ -93,7 +93,7 @@ _PRESETS: dict[str, tuple[Callable, Callable, Callable, Callable]] = {
 }
 
 
-def nonlinear_eigenvector_centrality(
+def nonlinear_eigenvector(
     H: Hypergraph,
     mappings: str | tuple[Callable, Callable, Callable, Callable] = "log-exp",
     max_iter: int = 1000,
@@ -151,3 +151,10 @@ def pagerank(
             break
         x = xn
     return _as_dict(H, x)
+
+
+# Long names of HyperRD 0.2.0 (also exported at package level), kept as aliases.
+degree_centrality = degree
+clique_eigenvector_centrality = clique_eigenvector
+h_eigenvector_centrality = h_eigenvector
+nonlinear_eigenvector_centrality = nonlinear_eigenvector

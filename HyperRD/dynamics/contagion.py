@@ -19,7 +19,7 @@ or any callable ``f(n_e, sizes) -> array``. ``beta`` may be a scalar or a
 
 Three solvers share these conventions:
 
-* :func:`simulate_sis` / :func:`simulate_sir` with ``method="gillespie"`` -
+* :func:`sis` / :func:`sir` with ``method="gillespie"`` -
   exact continuous-time stochastic simulation (rates);
 * the same with ``method="discrete"`` - synchronous discrete-time updates
   where ``beta`` and ``mu`` are per-step *probabilities*:
@@ -45,12 +45,12 @@ from ..utils import RNGLike, check_rng, per_size_values
 
 __all__ = [
     "EpidemicResult",
-    "simulate_sis",
-    "simulate_sir",
+    "sis",
+    "sir",
     "mean_field_sis",
     "mean_field_sir",
-    "sis_epidemic_threshold",
-    "epidemic_ensemble",
+    "threshold",
+    "ensemble",
 ]
 
 S_STATE, I_STATE, R_STATE = 0, 1, 2
@@ -148,6 +148,76 @@ def _structure(H: Hypergraph, beta):
     return B, BT, sizes, beta_e
 
 
+class _SumTree:
+    """Binary sum tree over non-negative rates: O(log N) update and sampling.
+
+    Leaves hold the event rates; every internal node holds the sum of its two children, so the root is
+    the total rate. Internal sums are recomputed from the children after each update (never
+    accumulated), so rounding errors do not build up over millions of events. Descending from the root
+    with ``u ~ U(0, total)`` returns the first index whose prefix sum exceeds ``u``, which is the node
+    a cumulative-sum search would select.
+    """
+
+    def __init__(self, rates: np.ndarray) -> None:
+        self.n = int(rates.size)
+        self.size = 1 << max(1, int(np.ceil(np.log2(max(self.n, 2)))))
+        self.tree = np.zeros(2 * self.size)
+        self.tree[self.size : self.size + self.n] = rates
+        for lo in range(self.size.bit_length() - 2, -1, -1):  # build level by level, bottom-up
+            a = np.arange(1 << lo, 1 << (lo + 1))
+            self.tree[a] = self.tree[2 * a] + self.tree[2 * a + 1]
+
+    @property
+    def total(self) -> float:
+        return float(self.tree[1])
+
+    def update(self, idx: np.ndarray, values: np.ndarray) -> None:
+        tree = self.tree
+        pos = idx + self.size
+        tree[pos] = values
+        pos = pos >> 1
+        while pos[0] >= 1:  # all positions sit on the same level
+            tree[pos] = tree[2 * pos] + tree[2 * pos + 1]
+            pos = pos >> 1
+
+    def sample(self, u: float) -> int:
+        tree, pos, size = self.tree, 1, self.size
+        while pos < size:
+            left = tree[2 * pos]
+            if u < left:
+                pos = 2 * pos
+            else:
+                u -= left
+                pos = 2 * pos + 1
+        i = pos - size
+        if i >= self.n or tree[pos] <= 0.0:  # rounding at a boundary: fall back to the last positive leaf
+            i = int(np.flatnonzero(tree[size : size + self.n] > 0)[-1])
+        return i
+
+
+class _LinearRates:
+    """Rate vector with O(N) total and cumulative-sum selection; faster than :class:`_SumTree` for small N,
+    where the per-level array operations of the tree dominate. Selects exactly the same node."""
+
+    def __init__(self, rates: np.ndarray) -> None:
+        self.r = np.array(rates, dtype=float)
+        self.n = int(self.r.size)
+
+    @property
+    def total(self) -> float:
+        return float(self.r.sum())
+
+    def update(self, idx: np.ndarray, values: np.ndarray) -> None:
+        self.r[idx] = values
+
+    def sample(self, u: float) -> int:
+        return min(int(np.searchsorted(np.cumsum(self.r), u, side="right")), self.n - 1)
+
+
+#: event selection switches from the cumulative-sum search to the sum tree at this many nodes
+TREE_THRESHOLD = 5000
+
+
 def _simulate(
     H: Hypergraph,
     model: str,
@@ -212,21 +282,25 @@ def _simulate(
         # pressure_j = sum_{e ∋ j} beta_e f(n_e): the infection rate whenever j is susceptible
         pressure = B @ (beta_e * _kernel(infection, n_inf, sizes, threshold, nu))
         rates = np.where(state == S_STATE, pressure, np.where(state == I_STATE, mu, 0.0))
+        tree = _SumTree(rates) if n >= TREE_THRESHOLD else _LinearRates(rates)
+        counts = [Ss[0], Is[0], Rs[0]]
         t = 0.0
         for _ in range(int(max_events)):
-            total = rates.sum()
-            if total <= 1e-300 or not (state == I_STATE).any():
+            total = tree.total
+            if total <= 1e-300 or counts[I_STATE] == 0:
                 break
             t += rng.exponential(1.0 / total)
             if t > t_max:
                 break
-            i = int(np.searchsorted(np.cumsum(rates), rng.random() * total, side="right"))
-            i = min(i, n - 1)
+            i = tree.sample(rng.random() * total)
+            counts[state[i]] -= 1
             if state[i] == S_STATE:
                 state[i], delta = I_STATE, 1.0
             else:
                 state[i], delta = recovered_to, -1.0
+            counts[state[i]] += 1
             es = node_edges[i]
+            idx, vals = [i], [mu if state[i] == I_STATE else (max(pressure[i], 0.0) if state[i] == S_STATE else 0.0)]
             if es.size:
                 old = n_inf[es]
                 n_inf[es] = old + delta
@@ -242,10 +316,19 @@ def _simulate(
                     members = e_idx[np.arange(lens.sum()) + offs]
                     np.add.at(pressure, members, np.repeat(dc, lens))
                     sus = members[state[members] == S_STATE]
-                    rates[sus] = np.maximum(pressure[sus], 0.0)
-            rates[i] = mu if state[i] == I_STATE else (max(pressure[i], 0.0) if state[i] == S_STATE else 0.0)
+                    if state[i] == S_STATE:
+                        vals[0] = max(pressure[i], 0.0)
+                    if sus.size:
+                        tree.update(np.r_[sus, i], np.r_[np.maximum(pressure[sus], 0.0), vals[0]])
+                        idx = None
+            if idx is not None:
+                tree.update(np.asarray(idx), np.asarray(vals, float))
             ts.append(t)
-            record()
+            Ss.append(counts[S_STATE])
+            Is.append(counts[I_STATE])
+            Rs.append(counts[R_STATE])
+            if record_states:
+                hist.append(state.copy())
     else:
         raise ValueError("method must be 'gillespie' or 'discrete'")
 
@@ -263,7 +346,7 @@ def _simulate(
     )
 
 
-def simulate_sis(
+def sis(
     H: Hypergraph,
     beta: float | Mapping[int, float],
     mu: float,
@@ -284,7 +367,7 @@ def simulate_sis(
                      record_states=record_states, max_events=max_events)
 
 
-def simulate_sir(
+def sir(
     H: Hypergraph,
     beta: float | Mapping[int, float],
     mu: float,
@@ -389,7 +472,7 @@ def mean_field_sir(
     return sol.t, s, i, 1.0 - s - i
 
 
-def sis_epidemic_threshold(H: Hypergraph, weighted: bool = False) -> float:
+def threshold(H: Hypergraph, weighted: bool = False) -> float:
     """Quenched mean-field threshold ``(beta/mu)_c = 1 / lambda_max(A)`` for linear SIS.
 
     ``A`` is the clique adjacency counting shared edges (with ``weighted=True``
@@ -402,7 +485,7 @@ def sis_epidemic_threshold(H: Hypergraph, weighted: bool = False) -> float:
     return float("inf") if lam <= 0 else float(1.0 / lam)
 
 
-def epidemic_ensemble(
+def ensemble(
     H: Hypergraph,
     model: str = "SIS",
     n_runs: int = 50,
@@ -416,7 +499,7 @@ def epidemic_ensemble(
     (``numpy.random.SeedSequence``), so the ensemble is reproducible and
     trivially parallelizable. Returns mean/std/quantiles of prevalence.
     """
-    sim = {"SIS": simulate_sis, "SIR": simulate_sir}[model.upper()]
+    sim = {"SIS": sis, "SIR": sir}[model.upper()]
     ss = seed if isinstance(seed, np.random.SeedSequence) else np.random.SeedSequence(
         seed if not isinstance(seed, np.random.Generator) else seed.integers(2**63)
     )
@@ -434,3 +517,10 @@ def epidemic_ensemble(
         "q95": np.quantile(curves, 0.95, axis=0),
         "runs": curves,
     }
+
+
+# Long names of HyperRD 0.2.0 (also exported at package level), kept as aliases.
+simulate_sis = sis
+simulate_sir = sir
+sis_epidemic_threshold = threshold
+epidemic_ensemble = ensemble

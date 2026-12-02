@@ -27,7 +27,7 @@ import numpy as np
 from ..core import Hypergraph
 from ..utils import RNGLike, check_rng
 
-__all__ = ["SchellingModel", "SchellingResult"]
+__all__ = ["Model", "SchellingModel", "SchellingResult"]
 
 VACANT = -1
 
@@ -152,3 +152,6 @@ class SchellingModel:
                 break
         res.labels = self.labels.copy()
         return res
+
+
+Model = SchellingModel  # short name: hrd.schelling.Model

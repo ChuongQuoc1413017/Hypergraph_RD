@@ -20,7 +20,12 @@ from scipy.ndimage import gaussian_filter1d
 
 from ..utils import RNGLike, check_rng
 
-__all__ = ["EWSResult", "detrend", "rolling_indicators", "early_warning_signals"]
+__all__ = [
+    "EWSResult",
+    "detrend",
+    "rolling",
+    "signals",
+]
 
 _INDICATORS = ("variance", "ac1", "cv", "skewness", "kurtosis")
 
@@ -70,7 +75,7 @@ def _window_len(n: int, window: float | int) -> int:
     return w
 
 
-def rolling_indicators(
+def rolling(
     residuals: np.ndarray,
     window: float | int = 0.5,
     indicators: Sequence[str] = _INDICATORS,
@@ -139,7 +144,7 @@ def _surrogate(r: np.ndarray, method: str, rng: np.random.Generator) -> np.ndarr
     raise ValueError("surrogate method must be 'shuffle', 'phase' or 'ar1'")
 
 
-def early_warning_signals(
+def signals(
     x: Sequence[float],
     time: Sequence[float] | None = None,
     *,
@@ -161,7 +166,7 @@ def early_warning_signals(
     x = np.asarray(x, float)
     t = np.arange(x.size, dtype=float) if time is None else np.asarray(time, float)
     res, trend = detrend(x, detrending, bandwidth)
-    ind = rolling_indicators(res, window, indicators, raw=x)
+    ind = rolling(res, window, indicators, raw=x)
     taus = {k: _tau(t, v) for k, v in ind.items()}
     pvals: dict[str, float] = {}
     if n_surrogates > 0:
@@ -169,10 +174,15 @@ def early_warning_signals(
         exceed = dict.fromkeys(ind, 0)
         for _ in range(int(n_surrogates)):
             sur = _surrogate(res, surrogate, rng)
-            sind = rolling_indicators(sur, window, indicators, raw=sur + trend)
+            sind = rolling(sur, window, indicators, raw=sur + trend)
             for k, v in sind.items():
                 if _tau(t, v) >= taus[k]:
                     exceed[k] += 1
         pvals = {k: (1 + exceed[k]) / (1 + n_surrogates) for k in ind}
     return EWSResult(time=t, residuals=res, trend=trend, indicators=ind, kendall_tau=taus,
                      p_values=pvals, window=_window_len(x.size, window))
+
+
+# Long names of HyperRD 0.2.0 (also exported at package level), kept as aliases.
+early_warning_signals = signals
+rolling_indicators = rolling

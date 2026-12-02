@@ -1,0 +1,1771 @@
+{
+  "summary": {
+    "killed": 215,
+    "total": 288,
+    "per_module": {
+      "HyperRD/linalg.py": {
+        "killed": 37,
+        "total": 39
+      },
+      "HyperRD/dynamics/contagion.py": {
+        "killed": 35,
+        "total": 40
+      },
+      "HyperRD/dynamics/random_walks.py": {
+        "killed": 24,
+        "total": 33
+      },
+      "HyperRD/dynamics/synchronization.py": {
+        "killed": 15,
+        "total": 18
+      },
+      "HyperRD/analysis/early_warning.py": {
+        "killed": 30,
+        "total": 40
+      },
+      "HyperRD/analysis/information.py": {
+        "killed": 30,
+        "total": 40
+      },
+      "HyperRD/generators.py": {
+        "killed": 22,
+        "total": 40
+      },
+      "HyperRD/centrality.py": {
+        "killed": 22,
+        "total": 38
+      }
+    },
+    "score": 0.7465277777777778
+  },
+  "mutants": [
+    {
+      "module": "HyperRD/linalg.py",
+      "line": 39,
+      "mutation": "False -> True",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/linalg.py",
+      "line": 45,
+      "mutation": "Eq -> NotEq",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/linalg.py",
+      "line": 49,
+      "mutation": "False -> True",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/linalg.py",
+      "line": 49,
+      "mutation": "False -> True",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/linalg.py",
+      "line": 64,
+      "mutation": "Mult -> Div",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/linalg.py",
+      "line": 73,
+      "mutation": "False -> True",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/linalg.py",
+      "line": 79,
+      "mutation": "Gt -> GtE",
+      "killed": false
+    },
+    {
+      "module": "HyperRD/linalg.py",
+      "line": 80,
+      "mutation": "Pow -> Mult",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/linalg.py",
+      "line": 84,
+      "mutation": "True -> False",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/linalg.py",
+      "line": 96,
+      "mutation": "Sub -> Add",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/linalg.py",
+      "line": 95,
+      "mutation": "Div -> Mult",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/linalg.py",
+      "line": 99,
+      "mutation": "True -> False",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/linalg.py",
+      "line": 107,
+      "mutation": "Eq -> NotEq",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/linalg.py",
+      "line": 111,
+      "mutation": "Eq -> NotEq",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/linalg.py",
+      "line": 116,
+      "mutation": "Eq -> NotEq",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/linalg.py",
+      "line": 118,
+      "mutation": "Eq -> NotEq",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/linalg.py",
+      "line": 113,
+      "mutation": "Sub -> Add",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/linalg.py",
+      "line": 117,
+      "mutation": "Sub -> Add",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/linalg.py",
+      "line": 119,
+      "mutation": "Sub -> Add",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/linalg.py",
+      "line": 115,
+      "mutation": "Div -> Mult",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/linalg.py",
+      "line": 131,
+      "mutation": "Lt -> LtE",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/linalg.py",
+      "line": 135,
+      "mutation": "Sub -> Add",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/linalg.py",
+      "line": 133,
+      "mutation": "Add -> Sub",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/linalg.py",
+      "line": 135,
+      "mutation": "Mult -> Div",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/linalg.py",
+      "line": 134,
+      "mutation": "Add -> Sub",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/linalg.py",
+      "line": 154,
+      "mutation": "Eq -> NotEq",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/linalg.py",
+      "line": 157,
+      "mutation": "Add -> Sub",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/linalg.py",
+      "line": 157,
+      "mutation": "Mult -> Div",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/linalg.py",
+      "line": 148,
+      "mutation": "Sub -> Add",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/linalg.py",
+      "line": 157,
+      "mutation": "Div -> Mult",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/linalg.py",
+      "line": 148,
+      "mutation": "GtE -> Gt",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/linalg.py",
+      "line": 152,
+      "mutation": "Eq -> NotEq",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/linalg.py",
+      "line": 152,
+      "mutation": "Add -> Sub",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/linalg.py",
+      "line": 168,
+      "mutation": "LtE -> Lt",
+      "killed": false
+    },
+    {
+      "module": "HyperRD/linalg.py",
+      "line": 170,
+      "mutation": "Div -> Mult",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/linalg.py",
+      "line": 172,
+      "mutation": "False -> True",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/linalg.py",
+      "line": 170,
+      "mutation": "Add -> Sub",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/linalg.py",
+      "line": 171,
+      "mutation": "Eq -> NotEq",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/linalg.py",
+      "line": 180,
+      "mutation": "Lt -> LtE",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/dynamics/contagion.py",
+      "line": 116,
+      "mutation": "Eq -> NotEq",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/dynamics/contagion.py",
+      "line": 117,
+      "mutation": "Eq -> NotEq",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/dynamics/contagion.py",
+      "line": 119,
+      "mutation": "Mult -> Div",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/dynamics/contagion.py",
+      "line": 133,
+      "mutation": "Mult -> Div",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/dynamics/contagion.py",
+      "line": 134,
+      "mutation": "False -> True",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/dynamics/contagion.py",
+      "line": 234,
+      "mutation": "Eq -> NotEq",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/dynamics/contagion.py",
+      "line": 232,
+      "mutation": "Lt -> LtE",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/dynamics/contagion.py",
+      "line": 274,
+      "mutation": "Eq -> NotEq",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/dynamics/contagion.py",
+      "line": 251,
+      "mutation": "Lt -> LtE",
+      "killed": false
+    },
+    {
+      "module": "HyperRD/dynamics/contagion.py",
+      "line": 283,
+      "mutation": "Add -> Sub",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/dynamics/contagion.py",
+      "line": 285,
+      "mutation": "Sub -> Add",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/dynamics/contagion.py",
+      "line": 296,
+      "mutation": "Eq -> NotEq",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/dynamics/contagion.py",
+      "line": 291,
+      "mutation": "Sub -> Add",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/dynamics/contagion.py",
+      "line": 292,
+      "mutation": "Sub -> Add",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/dynamics/contagion.py",
+      "line": 295,
+      "mutation": "Eq -> NotEq",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/dynamics/contagion.py",
+      "line": 280,
+      "mutation": "Eq -> NotEq",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/dynamics/contagion.py",
+      "line": 359,
+      "mutation": "False -> True",
+      "killed": false
+    },
+    {
+      "module": "HyperRD/dynamics/contagion.py",
+      "line": 373,
+      "mutation": "Eq -> NotEq",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/dynamics/contagion.py",
+      "line": 381,
+      "mutation": "Sub -> Add",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/dynamics/contagion.py",
+      "line": 378,
+      "mutation": "Mult -> Div",
+      "killed": false
+    },
+    {
+      "module": "HyperRD/dynamics/contagion.py",
+      "line": 378,
+      "mutation": "GtE -> Gt",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/dynamics/contagion.py",
+      "line": 383,
+      "mutation": "Mult -> Div",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/dynamics/contagion.py",
+      "line": 378,
+      "mutation": "Sub -> Add",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/dynamics/contagion.py",
+      "line": 379,
+      "mutation": "Mult -> Div",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/dynamics/contagion.py",
+      "line": 416,
+      "mutation": "Add -> Sub",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/dynamics/contagion.py",
+      "line": 416,
+      "mutation": "Sub -> Add",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/dynamics/contagion.py",
+      "line": 449,
+      "mutation": "Sub -> Add",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/dynamics/contagion.py",
+      "line": 443,
+      "mutation": "Mult -> Div",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/dynamics/contagion.py",
+      "line": 443,
+      "mutation": "Sub -> Add",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/dynamics/contagion.py",
+      "line": 443,
+      "mutation": "Mult -> Div",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/dynamics/contagion.py",
+      "line": 492,
+      "mutation": "Gt -> GtE",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/dynamics/contagion.py",
+      "line": 82,
+      "mutation": "Div -> Mult",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/dynamics/contagion.py",
+      "line": 166,
+      "mutation": "Sub -> Add",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/dynamics/contagion.py",
+      "line": 168,
+      "mutation": "Add -> Sub",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/dynamics/contagion.py",
+      "line": 168,
+      "mutation": "Add -> Sub",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/dynamics/contagion.py",
+      "line": 180,
+      "mutation": "Mult -> Div",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/dynamics/contagion.py",
+      "line": 193,
+      "mutation": "LtE -> Lt",
+      "killed": false
+    },
+    {
+      "module": "HyperRD/dynamics/contagion.py",
+      "line": 188,
+      "mutation": "Mult -> Div",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/dynamics/contagion.py",
+      "line": 191,
+      "mutation": "Mult -> Div",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/dynamics/contagion.py",
+      "line": 194,
+      "mutation": "Gt -> GtE",
+      "killed": false
+    },
+    {
+      "module": "HyperRD/dynamics/random_walks.py",
+      "line": 40,
+      "mutation": "True -> False",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/dynamics/random_walks.py",
+      "line": 45,
+      "mutation": "Eq -> NotEq",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/dynamics/random_walks.py",
+      "line": 47,
+      "mutation": "Eq -> NotEq",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/dynamics/random_walks.py",
+      "line": 51,
+      "mutation": "Eq -> NotEq",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/dynamics/random_walks.py",
+      "line": 53,
+      "mutation": "Eq -> NotEq",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/dynamics/random_walks.py",
+      "line": 46,
+      "mutation": "Div -> Mult",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/dynamics/random_walks.py",
+      "line": 46,
+      "mutation": "Gt -> GtE",
+      "killed": false
+    },
+    {
+      "module": "HyperRD/dynamics/random_walks.py",
+      "line": 48,
+      "mutation": "Mult -> Div",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/dynamics/random_walks.py",
+      "line": 52,
+      "mutation": "Mult -> Div",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/dynamics/random_walks.py",
+      "line": 48,
+      "mutation": "Sub -> Add",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/dynamics/random_walks.py",
+      "line": 69,
+      "mutation": "Div -> Mult",
+      "killed": false
+    },
+    {
+      "module": "HyperRD/dynamics/random_walks.py",
+      "line": 71,
+      "mutation": "Mult -> Div",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/dynamics/random_walks.py",
+      "line": 73,
+      "mutation": "Lt -> LtE",
+      "killed": false
+    },
+    {
+      "module": "HyperRD/dynamics/random_walks.py",
+      "line": 71,
+      "mutation": "Add -> Sub",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/dynamics/random_walks.py",
+      "line": 73,
+      "mutation": "Sub -> Add",
+      "killed": false
+    },
+    {
+      "module": "HyperRD/dynamics/random_walks.py",
+      "line": 90,
+      "mutation": "Div -> Mult",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/dynamics/random_walks.py",
+      "line": 91,
+      "mutation": "Div -> Mult",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/dynamics/random_walks.py",
+      "line": 89,
+      "mutation": "Add -> Sub",
+      "killed": false
+    },
+    {
+      "module": "HyperRD/dynamics/random_walks.py",
+      "line": 90,
+      "mutation": "Sub -> Add",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/dynamics/random_walks.py",
+      "line": 89,
+      "mutation": "Sub -> Add",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/dynamics/random_walks.py",
+      "line": 99,
+      "mutation": "Gt -> GtE",
+      "killed": false
+    },
+    {
+      "module": "HyperRD/dynamics/random_walks.py",
+      "line": 99,
+      "mutation": "Sub -> Add",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/dynamics/random_walks.py",
+      "line": 104,
+      "mutation": "LtE -> Lt",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/dynamics/random_walks.py",
+      "line": 104,
+      "mutation": "Div -> Mult",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/dynamics/random_walks.py",
+      "line": 114,
+      "mutation": "Gt -> GtE",
+      "killed": false
+    },
+    {
+      "module": "HyperRD/dynamics/random_walks.py",
+      "line": 115,
+      "mutation": "Mult -> Div",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/dynamics/random_walks.py",
+      "line": 117,
+      "mutation": "Div -> Mult",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/dynamics/random_walks.py",
+      "line": 116,
+      "mutation": "Mult -> Div",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/dynamics/random_walks.py",
+      "line": 130,
+      "mutation": "Mult -> Div",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/dynamics/random_walks.py",
+      "line": 135,
+      "mutation": "Add -> Sub",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/dynamics/random_walks.py",
+      "line": 135,
+      "mutation": "Sub -> Add",
+      "killed": false
+    },
+    {
+      "module": "HyperRD/dynamics/random_walks.py",
+      "line": 133,
+      "mutation": "Add -> Sub",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/dynamics/random_walks.py",
+      "line": 135,
+      "mutation": "Mult -> Div",
+      "killed": false
+    },
+    {
+      "module": "HyperRD/dynamics/synchronization.py",
+      "line": 56,
+      "mutation": "Mult -> Div",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/dynamics/synchronization.py",
+      "line": 56,
+      "mutation": "Mult -> Div",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/dynamics/synchronization.py",
+      "line": 63,
+      "mutation": "GtE -> Gt",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/dynamics/synchronization.py",
+      "line": 73,
+      "mutation": "Div -> Mult",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/dynamics/synchronization.py",
+      "line": 73,
+      "mutation": "Mult -> Div",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/dynamics/synchronization.py",
+      "line": 74,
+      "mutation": "Div -> Mult",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/dynamics/synchronization.py",
+      "line": 74,
+      "mutation": "Gt -> GtE",
+      "killed": false
+    },
+    {
+      "module": "HyperRD/dynamics/synchronization.py",
+      "line": 87,
+      "mutation": "True -> False",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/dynamics/synchronization.py",
+      "line": 104,
+      "mutation": "Mult -> Div",
+      "killed": false
+    },
+    {
+      "module": "HyperRD/dynamics/synchronization.py",
+      "line": 112,
+      "mutation": "Eq -> NotEq",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/dynamics/synchronization.py",
+      "line": 116,
+      "mutation": "Mult -> Div",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/dynamics/synchronization.py",
+      "line": 115,
+      "mutation": "True -> False",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/dynamics/synchronization.py",
+      "line": 116,
+      "mutation": "Sub -> Add",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/dynamics/synchronization.py",
+      "line": 116,
+      "mutation": "Mult -> Div",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/dynamics/synchronization.py",
+      "line": 145,
+      "mutation": "Add -> Sub",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/dynamics/synchronization.py",
+      "line": 147,
+      "mutation": "Div -> Mult",
+      "killed": false
+    },
+    {
+      "module": "HyperRD/dynamics/synchronization.py",
+      "line": 147,
+      "mutation": "Add -> Sub",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/dynamics/synchronization.py",
+      "line": 50,
+      "mutation": "Mult -> Div",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/analysis/early_warning.py",
+      "line": 56,
+      "mutation": "Eq -> NotEq",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/analysis/early_warning.py",
+      "line": 58,
+      "mutation": "Eq -> NotEq",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/analysis/early_warning.py",
+      "line": 61,
+      "mutation": "Eq -> NotEq",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/analysis/early_warning.py",
+      "line": 64,
+      "mutation": "Eq -> NotEq",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/analysis/early_warning.py",
+      "line": 57,
+      "mutation": "Mult -> Div",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/analysis/early_warning.py",
+      "line": 63,
+      "mutation": "Sub -> Add",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/analysis/early_warning.py",
+      "line": 72,
+      "mutation": "LtE -> Lt",
+      "killed": false
+    },
+    {
+      "module": "HyperRD/analysis/early_warning.py",
+      "line": 72,
+      "mutation": "Mult -> Div",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/analysis/early_warning.py",
+      "line": 90,
+      "mutation": "Sub -> Add",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/analysis/early_warning.py",
+      "line": 92,
+      "mutation": "Eq -> NotEq",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/analysis/early_warning.py",
+      "line": 94,
+      "mutation": "Eq -> NotEq",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/analysis/early_warning.py",
+      "line": 96,
+      "mutation": "Eq -> NotEq",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/analysis/early_warning.py",
+      "line": 102,
+      "mutation": "Eq -> NotEq",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/analysis/early_warning.py",
+      "line": 107,
+      "mutation": "Eq -> NotEq",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/analysis/early_warning.py",
+      "line": 101,
+      "mutation": "Gt -> GtE",
+      "killed": false
+    },
+    {
+      "module": "HyperRD/analysis/early_warning.py",
+      "line": 109,
+      "mutation": "Eq -> NotEq",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/analysis/early_warning.py",
+      "line": 98,
+      "mutation": "True -> False",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/analysis/early_warning.py",
+      "line": 99,
+      "mutation": "True -> False",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/analysis/early_warning.py",
+      "line": 106,
+      "mutation": "NotEq -> Eq",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/analysis/early_warning.py",
+      "line": 100,
+      "mutation": "Pow -> Mult",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/analysis/early_warning.py",
+      "line": 108,
+      "mutation": "False -> True",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/analysis/early_warning.py",
+      "line": 110,
+      "mutation": "False -> True",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/analysis/early_warning.py",
+      "line": 119,
+      "mutation": "Lt -> LtE",
+      "killed": false
+    },
+    {
+      "module": "HyperRD/analysis/early_warning.py",
+      "line": 127,
+      "mutation": "Eq -> NotEq",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/analysis/early_warning.py",
+      "line": 134,
+      "mutation": "Eq -> NotEq",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/analysis/early_warning.py",
+      "line": 137,
+      "mutation": "Mult -> Div",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/analysis/early_warning.py",
+      "line": 128,
+      "mutation": "Sub -> Add",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/analysis/early_warning.py",
+      "line": 129,
+      "mutation": "Mult -> Div",
+      "killed": false
+    },
+    {
+      "module": "HyperRD/analysis/early_warning.py",
+      "line": 142,
+      "mutation": "Add -> Sub",
+      "killed": false
+    },
+    {
+      "module": "HyperRD/analysis/early_warning.py",
+      "line": 133,
+      "mutation": "Mult -> Div",
+      "killed": false
+    },
+    {
+      "module": "HyperRD/analysis/early_warning.py",
+      "line": 135,
+      "mutation": "Gt -> GtE",
+      "killed": false
+    },
+    {
+      "module": "HyperRD/analysis/early_warning.py",
+      "line": 135,
+      "mutation": "Gt -> GtE",
+      "killed": false
+    },
+    {
+      "module": "HyperRD/analysis/early_warning.py",
+      "line": 137,
+      "mutation": "Sub -> Add",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/analysis/early_warning.py",
+      "line": 133,
+      "mutation": "Mult -> Div",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/analysis/early_warning.py",
+      "line": 142,
+      "mutation": "Sub -> Add",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/analysis/early_warning.py",
+      "line": 172,
+      "mutation": "Gt -> GtE",
+      "killed": false
+    },
+    {
+      "module": "HyperRD/analysis/early_warning.py",
+      "line": 181,
+      "mutation": "Div -> Mult",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/analysis/early_warning.py",
+      "line": 181,
+      "mutation": "Add -> Sub",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/analysis/early_warning.py",
+      "line": 181,
+      "mutation": "Add -> Sub",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/analysis/early_warning.py",
+      "line": 177,
+      "mutation": "Add -> Sub",
+      "killed": false
+    },
+    {
+      "module": "HyperRD/analysis/information.py",
+      "line": 36,
+      "mutation": "Eq -> NotEq",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/analysis/information.py",
+      "line": 38,
+      "mutation": "Eq -> NotEq",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/analysis/information.py",
+      "line": 41,
+      "mutation": "Eq -> NotEq",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/analysis/information.py",
+      "line": 47,
+      "mutation": "Sub -> Add",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/analysis/information.py",
+      "line": 47,
+      "mutation": "Sub -> Add",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/analysis/information.py",
+      "line": 40,
+      "mutation": "Add -> Sub",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/analysis/information.py",
+      "line": 43,
+      "mutation": "Lt -> LtE",
+      "killed": false
+    },
+    {
+      "module": "HyperRD/analysis/information.py",
+      "line": 42,
+      "mutation": "Add -> Sub",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/analysis/information.py",
+      "line": 52,
+      "mutation": "True -> False",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/analysis/information.py",
+      "line": 58,
+      "mutation": "Div -> Mult",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/analysis/information.py",
+      "line": 57,
+      "mutation": "True -> False",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/analysis/information.py",
+      "line": 59,
+      "mutation": "Mult -> Div",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/analysis/information.py",
+      "line": 64,
+      "mutation": "Div -> Mult",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/analysis/information.py",
+      "line": 76,
+      "mutation": "Sub -> Add",
+      "killed": false
+    },
+    {
+      "module": "HyperRD/analysis/information.py",
+      "line": 78,
+      "mutation": "Sub -> Add",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/analysis/information.py",
+      "line": 78,
+      "mutation": "Add -> Sub",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/analysis/information.py",
+      "line": 76,
+      "mutation": "True -> False",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/analysis/information.py",
+      "line": 77,
+      "mutation": "True -> False",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/analysis/information.py",
+      "line": 78,
+      "mutation": "Add -> Sub",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/analysis/information.py",
+      "line": 78,
+      "mutation": "Add -> Sub",
+      "killed": false
+    },
+    {
+      "module": "HyperRD/analysis/information.py",
+      "line": 78,
+      "mutation": "Add -> Sub",
+      "killed": false
+    },
+    {
+      "module": "HyperRD/analysis/information.py",
+      "line": 100,
+      "mutation": "NotEq -> Eq",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/analysis/information.py",
+      "line": 102,
+      "mutation": "Eq -> NotEq",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/analysis/information.py",
+      "line": 104,
+      "mutation": "Sub -> Add",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/analysis/information.py",
+      "line": 105,
+      "mutation": "Eq -> NotEq",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/analysis/information.py",
+      "line": 114,
+      "mutation": "Eq -> NotEq",
+      "killed": false
+    },
+    {
+      "module": "HyperRD/analysis/information.py",
+      "line": 114,
+      "mutation": "Div -> Mult",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/analysis/information.py",
+      "line": 114,
+      "mutation": "Div -> Mult",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/analysis/information.py",
+      "line": 104,
+      "mutation": "Add -> Sub",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/analysis/information.py",
+      "line": 109,
+      "mutation": "Add -> Sub",
+      "killed": false
+    },
+    {
+      "module": "HyperRD/analysis/information.py",
+      "line": 110,
+      "mutation": "Add -> Sub",
+      "killed": false
+    },
+    {
+      "module": "HyperRD/analysis/information.py",
+      "line": 108,
+      "mutation": "Mult -> Div",
+      "killed": false
+    },
+    {
+      "module": "HyperRD/analysis/information.py",
+      "line": 109,
+      "mutation": "Mult -> Div",
+      "killed": false
+    },
+    {
+      "module": "HyperRD/analysis/information.py",
+      "line": 110,
+      "mutation": "Mult -> Div",
+      "killed": false
+    },
+    {
+      "module": "HyperRD/analysis/information.py",
+      "line": 122,
+      "mutation": "Add -> Sub",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/analysis/information.py",
+      "line": 122,
+      "mutation": "Sub -> Add",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/analysis/information.py",
+      "line": 144,
+      "mutation": "Sub -> Add",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/analysis/information.py",
+      "line": 149,
+      "mutation": "Div -> Mult",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/analysis/information.py",
+      "line": 144,
+      "mutation": "Sub -> Add",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/analysis/information.py",
+      "line": 144,
+      "mutation": "Add -> Sub",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/generators.py",
+      "line": 42,
+      "mutation": "Lt -> LtE",
+      "killed": false
+    },
+    {
+      "module": "HyperRD/generators.py",
+      "line": 44,
+      "mutation": "Mult -> Div",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/generators.py",
+      "line": 38,
+      "mutation": "LtE -> Lt",
+      "killed": false
+    },
+    {
+      "module": "HyperRD/generators.py",
+      "line": 42,
+      "mutation": "Pow -> Mult",
+      "killed": false
+    },
+    {
+      "module": "HyperRD/generators.py",
+      "line": 65,
+      "mutation": "Gt -> GtE",
+      "killed": false
+    },
+    {
+      "module": "HyperRD/generators.py",
+      "line": 68,
+      "mutation": "Add -> Sub",
+      "killed": false
+    },
+    {
+      "module": "HyperRD/generators.py",
+      "line": 70,
+      "mutation": "Gt -> GtE",
+      "killed": false
+    },
+    {
+      "module": "HyperRD/generators.py",
+      "line": 75,
+      "mutation": "GtE -> Gt",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/generators.py",
+      "line": 70,
+      "mutation": "Gt -> GtE",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/generators.py",
+      "line": 90,
+      "mutation": "Gt -> GtE",
+      "killed": false
+    },
+    {
+      "module": "HyperRD/generators.py",
+      "line": 140,
+      "mutation": "Div -> Mult",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/generators.py",
+      "line": 139,
+      "mutation": "Mult -> Div",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/generators.py",
+      "line": 139,
+      "mutation": "Mult -> Div",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/generators.py",
+      "line": 140,
+      "mutation": "Sub -> Add",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/generators.py",
+      "line": 140,
+      "mutation": "Sub -> Add",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/generators.py",
+      "line": 139,
+      "mutation": "Sub -> Add",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/generators.py",
+      "line": 139,
+      "mutation": "Sub -> Add",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/generators.py",
+      "line": 140,
+      "mutation": "Mult -> Div",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/generators.py",
+      "line": 154,
+      "mutation": "True -> False",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/generators.py",
+      "line": 202,
+      "mutation": "Lt -> LtE",
+      "killed": false
+    },
+    {
+      "module": "HyperRD/generators.py",
+      "line": 247,
+      "mutation": "Eq -> NotEq",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/generators.py",
+      "line": 249,
+      "mutation": "Add -> Sub",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/generators.py",
+      "line": 252,
+      "mutation": "LtE -> Lt",
+      "killed": false
+    },
+    {
+      "module": "HyperRD/generators.py",
+      "line": 252,
+      "mutation": "Add -> Sub",
+      "killed": false
+    },
+    {
+      "module": "HyperRD/generators.py",
+      "line": 252,
+      "mutation": "Add -> Sub",
+      "killed": false
+    },
+    {
+      "module": "HyperRD/generators.py",
+      "line": 229,
+      "mutation": "Lt -> LtE",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/generators.py",
+      "line": 229,
+      "mutation": "Lt -> LtE",
+      "killed": false
+    },
+    {
+      "module": "HyperRD/generators.py",
+      "line": 259,
+      "mutation": "Mult -> Div",
+      "killed": false
+    },
+    {
+      "module": "HyperRD/generators.py",
+      "line": 283,
+      "mutation": "Eq -> NotEq",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/generators.py",
+      "line": 278,
+      "mutation": "False -> True",
+      "killed": false
+    },
+    {
+      "module": "HyperRD/generators.py",
+      "line": 329,
+      "mutation": "Sub -> Add",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/generators.py",
+      "line": 320,
+      "mutation": "Lt -> LtE",
+      "killed": false
+    },
+    {
+      "module": "HyperRD/generators.py",
+      "line": 324,
+      "mutation": "LtE -> Lt",
+      "killed": false
+    },
+    {
+      "module": "HyperRD/generators.py",
+      "line": 332,
+      "mutation": "NotEq -> Eq",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/generators.py",
+      "line": 355,
+      "mutation": "Lt -> LtE",
+      "killed": false
+    },
+    {
+      "module": "HyperRD/generators.py",
+      "line": 367,
+      "mutation": "Div -> Mult",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/generators.py",
+      "line": 365,
+      "mutation": "Sub -> Add",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/generators.py",
+      "line": 366,
+      "mutation": "Add -> Sub",
+      "killed": false
+    },
+    {
+      "module": "HyperRD/generators.py",
+      "line": 368,
+      "mutation": "Sub -> Add",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/generators.py",
+      "line": 368,
+      "mutation": "False -> True",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/centrality.py",
+      "line": 38,
+      "mutation": "False -> True",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/centrality.py",
+      "line": 40,
+      "mutation": "Div -> Mult",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/centrality.py",
+      "line": 40,
+      "mutation": "Gt -> GtE",
+      "killed": false
+    },
+    {
+      "module": "HyperRD/centrality.py",
+      "line": 43,
+      "mutation": "True -> False",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/centrality.py",
+      "line": 47,
+      "mutation": "Eq -> NotEq",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/centrality.py",
+      "line": 49,
+      "mutation": "LtE -> Lt",
+      "killed": false
+    },
+    {
+      "module": "HyperRD/centrality.py",
+      "line": 56,
+      "mutation": "Gt -> GtE",
+      "killed": false
+    },
+    {
+      "module": "HyperRD/centrality.py",
+      "line": 56,
+      "mutation": "Div -> Mult",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/centrality.py",
+      "line": 68,
+      "mutation": "Lt -> LtE",
+      "killed": false
+    },
+    {
+      "module": "HyperRD/centrality.py",
+      "line": 72,
+      "mutation": "Div -> Mult",
+      "killed": false
+    },
+    {
+      "module": "HyperRD/centrality.py",
+      "line": 79,
+      "mutation": "Add -> Sub",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/centrality.py",
+      "line": 80,
+      "mutation": "Pow -> Mult",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/centrality.py",
+      "line": 82,
+      "mutation": "Lt -> LtE",
+      "killed": false
+    },
+    {
+      "module": "HyperRD/centrality.py",
+      "line": 79,
+      "mutation": "Pow -> Mult",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/centrality.py",
+      "line": 80,
+      "mutation": "Div -> Mult",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/centrality.py",
+      "line": 79,
+      "mutation": "Sub -> Add",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/centrality.py",
+      "line": 80,
+      "mutation": "Sub -> Add",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/centrality.py",
+      "line": 78,
+      "mutation": "Sub -> Add",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/centrality.py",
+      "line": 82,
+      "mutation": "Sub -> Add",
+      "killed": false
+    },
+    {
+      "module": "HyperRD/centrality.py",
+      "line": 101,
+      "mutation": "False -> True",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/centrality.py",
+      "line": 114,
+      "mutation": "Gt -> GtE",
+      "killed": false
+    },
+    {
+      "module": "HyperRD/centrality.py",
+      "line": 124,
+      "mutation": "Lt -> LtE",
+      "killed": false
+    },
+    {
+      "module": "HyperRD/centrality.py",
+      "line": 119,
+      "mutation": "Div -> Mult",
+      "killed": false
+    },
+    {
+      "module": "HyperRD/centrality.py",
+      "line": 119,
+      "mutation": "Div -> Mult",
+      "killed": false
+    },
+    {
+      "module": "HyperRD/centrality.py",
+      "line": 121,
+      "mutation": "Mult -> Div",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/centrality.py",
+      "line": 122,
+      "mutation": "Mult -> Div",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/centrality.py",
+      "line": 123,
+      "mutation": "Div -> Mult",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/centrality.py",
+      "line": 123,
+      "mutation": "Div -> Mult",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/centrality.py",
+      "line": 124,
+      "mutation": "Add -> Sub",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/centrality.py",
+      "line": 124,
+      "mutation": "Sub -> Add",
+      "killed": false
+    },
+    {
+      "module": "HyperRD/centrality.py",
+      "line": 124,
+      "mutation": "Sub -> Add",
+      "killed": false
+    },
+    {
+      "module": "HyperRD/centrality.py",
+      "line": 144,
+      "mutation": "Div -> Mult",
+      "killed": false
+    },
+    {
+      "module": "HyperRD/centrality.py",
+      "line": 147,
+      "mutation": "Add -> Sub",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/centrality.py",
+      "line": 149,
+      "mutation": "Lt -> LtE",
+      "killed": false
+    },
+    {
+      "module": "HyperRD/centrality.py",
+      "line": 147,
+      "mutation": "Mult -> Div",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/centrality.py",
+      "line": 147,
+      "mutation": "Div -> Mult",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/centrality.py",
+      "line": 147,
+      "mutation": "Sub -> Add",
+      "killed": true
+    },
+    {
+      "module": "HyperRD/centrality.py",
+      "line": 149,
+      "mutation": "Sub -> Add",
+      "killed": false
+    }
+  ]
+}

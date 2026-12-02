@@ -1,0 +1,246 @@
+{
+  "conditions": [
+    {
+      "group": "operators",
+      "condition": "||L 1||_inf = 0 (combinatorial)",
+      "instance": "R",
+      "residual": 1.0658141036401503e-14,
+      "bound": 1e-10,
+      "holds": true
+    },
+    {
+      "group": "operators",
+      "condition": "||L 1||_inf = 0 (clique)",
+      "instance": "R",
+      "residual": 0.0,
+      "bound": 1e-10,
+      "holds": true
+    },
+    {
+      "group": "operators",
+      "condition": "||L 1||_inf = 0 (random_walk)",
+      "instance": "R",
+      "residual": 4.440892098500626e-16,
+      "bound": 1e-10,
+      "holds": true
+    },
+    {
+      "group": "operators",
+      "condition": "||L_norm D^{1/2} 1||_inf = 0",
+      "instance": "R",
+      "residual": 2.6645352591003757e-15,
+      "bound": 1e-10,
+      "holds": true
+    },
+    {
+      "group": "operators",
+      "condition": "||L - L^T||_inf = 0 (normalized)",
+      "instance": "R",
+      "residual": 1.3877787807814457e-17,
+      "bound": 1e-12,
+      "holds": true
+    },
+    {
+      "group": "operators",
+      "condition": "spec(L_norm) in [0, 1]",
+      "instance": "R",
+      "residual": 9.43689570931383e-16,
+      "bound": 1e-10,
+      "holds": true
+    },
+    {
+      "group": "operators",
+      "condition": "||L^(1) 1||_inf = 0",
+      "instance": "R",
+      "residual": 0.0,
+      "bound": 1e-10,
+      "holds": true
+    },
+    {
+      "group": "operators",
+      "condition": "||L^(2) 1||_inf = 0",
+      "instance": "R",
+      "residual": 0.0,
+      "bound": 1e-10,
+      "holds": true
+    },
+    {
+      "group": "operators",
+      "condition": "L^(1) = L(graph of 2-edges)",
+      "instance": "R",
+      "residual": 0.0,
+      "bound": 0.0,
+      "holds": true
+    },
+    {
+      "group": "operators",
+      "condition": "supra-Laplacian: S 1 = 0, S = S^T",
+      "instance": "two layers",
+      "residual": 2.220446049250313e-16,
+      "bound": 1e-12,
+      "holds": true
+    },
+    {
+      "group": "random walks",
+      "condition": "Zhou walk: pi_i = d_i / sum_j d_j",
+      "instance": "R",
+      "residual": 6.907235200470652e-15,
+      "bound": 1e-08,
+      "holds": true
+    },
+    {
+      "group": "random walks",
+      "condition": "K_n: T_ij = n - 1 (i != j), T_ii = n",
+      "instance": "K_6",
+      "residual": 1.7763568394002505e-15,
+      "bound": 1e-09,
+      "holds": true
+    },
+    {
+      "group": "random walks",
+      "condition": "K_n: entropy rate = log2(n - 1)",
+      "instance": "K_6",
+      "residual": 8.881784197001252e-16,
+      "bound": 1e-12,
+      "holds": true
+    },
+    {
+      "group": "structure",
+      "condition": "components = components of clique expansion (NetworkX)",
+      "instance": "R",
+      "residual": 0.0,
+      "bound": 0.0,
+      "holds": true
+    },
+    {
+      "group": "structure",
+      "condition": "local clustering = NetworkX on clique expansion",
+      "instance": "R",
+      "residual": 0.0,
+      "bound": 1e-12,
+      "holds": true
+    },
+    {
+      "group": "structure",
+      "condition": "edge swap preserves degree and size sequences",
+      "instance": "R, 2000 swaps",
+      "residual": 0.0,
+      "bound": 0.0,
+      "holds": true
+    },
+    {
+      "group": "structure",
+      "condition": "configuration model: k_i = target, |e| = target",
+      "instance": "60 nodes",
+      "residual": 0.0,
+      "bound": 0.0,
+      "holds": true
+    },
+    {
+      "group": "centrality",
+      "condition": "HEC uniform on a regular uniform hypergraph: x_i = 1/N",
+      "instance": "3-regular, N = 4",
+      "residual": 0.0,
+      "bound": 1e-08,
+      "holds": true
+    },
+    {
+      "group": "centrality",
+      "condition": "NEC: x = g(B f(y))/|.|, y = psi(B^T phi(x))/|.| (3 presets, relative)",
+      "instance": "R",
+      "residual": 7.844141568436447e-12,
+      "bound": 1e-05,
+      "holds": true
+    },
+    {
+      "group": "dynamics",
+      "condition": "Kuramoto RHS = brute-force evaluation of Eq. (kuramoto)",
+      "instance": "3 edges",
+      "residual": 2.7681455785355524e-06,
+      "bound": 0.0001,
+      "holds": true
+    },
+    {
+      "group": "dynamics",
+      "condition": "SIR: S + I + R = N at every event",
+      "instance": "R",
+      "residual": 0.0,
+      "bound": 0.0,
+      "holds": true
+    },
+    {
+      "group": "dynamics",
+      "condition": "SIR: S non-increasing, R non-decreasing",
+      "instance": "R",
+      "residual": 0.0,
+      "bound": 0.0,
+      "holds": true
+    },
+    {
+      "group": "dynamics",
+      "condition": "discrete step: P(S->I) = 1 - (1 - beta)^2 (bound: 3 standard errors)",
+      "instance": "20000 trials",
+      "residual": 0.0026000000000000467,
+      "bound": 0.010604480185280183,
+      "holds": true
+    },
+    {
+      "group": "dynamics",
+      "condition": "Gillespie, edge {0,1}, node 1 infected: P(0 infected) = beta/(beta+mu) (bound: 4 standard errors)",
+      "instance": "4000 runs",
+      "residual": 0.0023333333333334094,
+      "bound": 0.03118047822311618,
+      "holds": true
+    },
+    {
+      "group": "dynamics",
+      "condition": "Gillespie, triangle, collective, nodes 1,2 infected: P(0 infected) = beta/(beta+2mu) (bound: 4 standard errors)",
+      "instance": "4000 runs",
+      "residual": 0.003178571428571475,
+      "bound": 0.03129843185743806,
+      "holds": true
+    },
+    {
+      "group": "dynamics",
+      "condition": "sum-tree event selection = cumulative-sum search (mismatches)",
+      "instance": "60000 draws",
+      "residual": 0.0,
+      "bound": 0.0,
+      "holds": true
+    },
+    {
+      "group": "analysis",
+      "condition": "KSG: I = -0.5 ln(1 - rho^2) (nats), rho in {0, 0.6, 0.9}",
+      "instance": "n = 4000",
+      "residual": 0.010923461704852144,
+      "bound": 0.04,
+      "holds": true
+    }
+  ],
+  "gillespie_vs_mean_field": [
+    {
+      "beta_over_threshold": 1.5,
+      "gillespie": 0.3209821428571429,
+      "std_between_runs": 0.06795062073524986,
+      "mean_field": 0.32875795349173487
+    },
+    {
+      "beta_over_threshold": 2.0,
+      "gillespie": 0.5105059523809524,
+      "std_between_runs": 0.05078212481848473,
+      "mean_field": 0.494851575349081
+    },
+    {
+      "beta_over_threshold": 3.0,
+      "gillespie": 0.6605357142857144,
+      "std_between_runs": 0.03487055691844945,
+      "mean_field": 0.6620641839968187
+    },
+    {
+      "beta_over_threshold": 5.0,
+      "gillespie": 0.7920833333333333,
+      "std_between_runs": 0.03208618404923252,
+      "mean_field": 0.7966675485591033
+    }
+  ]
+}

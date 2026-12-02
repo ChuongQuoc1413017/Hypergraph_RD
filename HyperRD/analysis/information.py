@@ -11,7 +11,7 @@ Estimators
 .. note::
    The histogram MI used in the HyperRD 0.1 notebooks combined
    ``density=True`` histograms without bin widths, which is not a valid
-   estimator unless bins have unit width. :func:`mutual_information` uses
+   estimator unless bins have unit width. :func:`mi` uses
    probabilities from counts and is consistent.
 """
 
@@ -24,9 +24,9 @@ from scipy.special import digamma
 __all__ = [
     "discretize",
     "entropy",
-    "mutual_information",
-    "lagged_mutual_information",
-    "transfer_entropy",
+    "mi",
+    "lagged_mi",
+    "te",
 ]
 
 
@@ -78,7 +78,7 @@ def _ksg(x: np.ndarray, y: np.ndarray, k: int) -> float:
     return float(digamma(k) + digamma(n) - np.mean(digamma(nx + 1) + digamma(ny + 1)))
 
 
-def mutual_information(
+def mi(
     x: np.ndarray,
     y: np.ndarray,
     method: str = "ksg",
@@ -114,15 +114,15 @@ def mutual_information(
     return max(mi, 0.0) / np.log(base) if method == "histogram" else mi / np.log(base)
 
 
-def lagged_mutual_information(
+def lagged_mi(
     x: np.ndarray, y: np.ndarray, max_lag: int = 10, **kwargs
 ) -> np.ndarray:
     """``I(X_t; Y_{t+lag})`` for ``lag = 0..max_lag``."""
     x, y = np.asarray(x), np.asarray(y)
-    return np.array([mutual_information(x[: x.size - L], y[L:], **kwargs) for L in range(max_lag + 1)])
+    return np.array([mi(x[: x.size - L], y[L:], **kwargs) for L in range(max_lag + 1)])
 
 
-def transfer_entropy(
+def te(
     source: np.ndarray,
     target: np.ndarray,
     lag: int = 1,
@@ -147,3 +147,9 @@ def transfer_entropy(
         - _H(_joint_symbols(yf, yp, xp))
     )
     return max(te, 0.0) / np.log(base)
+
+
+# Long names of HyperRD 0.2.0 (also exported at package level), kept as aliases.
+mutual_information = mi
+lagged_mutual_information = lagged_mi
+transfer_entropy = te

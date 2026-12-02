@@ -26,7 +26,12 @@ from ..core import Hypergraph
 from ..utils import RNGLike, check_rng
 from ._integrate import integrate
 
-__all__ = ["SyncResult", "order_parameter", "higher_order_kuramoto", "kuramoto_sweep"]
+__all__ = [
+    "SyncResult",
+    "order_parameter",
+    "kuramoto",
+    "sweep",
+]
 
 
 @dataclass
@@ -70,7 +75,7 @@ def _coupling(H: Hypergraph, sigma, normalize: bool, groups) -> dict[int, float]
     return out
 
 
-def higher_order_kuramoto(
+def kuramoto(
     H: Hypergraph,
     omega: float | Sequence[float],
     sigma: float | Mapping[int, float],
@@ -115,7 +120,7 @@ def higher_order_kuramoto(
     return SyncResult(t=t, theta=X, R=order_parameter(X), params={"sigma": sigma, "noise": noise, "dt": dt})
 
 
-def kuramoto_sweep(
+def sweep(
     H: Hypergraph,
     omega: float | Sequence[float],
     sigmas: Sequence[float | Mapping[int, float]],
@@ -137,8 +142,13 @@ def kuramoto_sweep(
     theta = theta0
     out = []
     for s in sigmas:
-        res = higher_order_kuramoto(H, omega, s, theta0=theta, t_max=t_transient + t_measure, dt=dt,
+        res = kuramoto(H, omega, s, theta0=theta, t_max=t_transient + t_measure, dt=dt,
                                     seed=rng, **kwargs)
         out.append(res.mean_order(t_measure / (t_transient + t_measure)))
         theta = res.final_theta
     return np.asarray(out)
+
+
+# Long names of HyperRD 0.2.0 (also exported at package level), kept as aliases.
+higher_order_kuramoto = kuramoto
+kuramoto_sweep = sweep

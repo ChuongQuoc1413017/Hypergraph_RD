@@ -27,7 +27,10 @@ from ..core import Hypergraph
 from ._integrate import integrate
 from .synchronization import _groups
 
-__all__ = ["ConsensusResult", "nonlinear_consensus"]
+__all__ = [
+    "ConsensusResult",
+    "nonlinear",
+]
 
 
 @dataclass
@@ -45,7 +48,7 @@ class ConsensusResult:
         return self.x.max(axis=1) - self.x.min(axis=1)
 
 
-def nonlinear_consensus(
+def nonlinear(
     H: Hypergraph,
     x0: Sequence[float],
     *,
@@ -77,3 +80,7 @@ def nonlinear_consensus(
 
     t, X = integrate(rhs, np.asarray(x0, float), t_max, dt, record_every=record_every)
     return ConsensusResult(t=t, x=X)
+
+
+# Long names of HyperRD 0.2.0 (also exported at package level), kept as aliases.
+nonlinear_consensus = nonlinear

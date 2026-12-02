@@ -1,0 +1,690 @@
+{
+  "meta": {
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "python": "3.12.13",
+    "n": 2000,
+    "hyperrd": "0.2.0",
+    "xgi": "1.1",
+    "hypernetx": "2.4.3",
+    "hypergraphx": "1.8.0",
+    "numpy": "2.5.5"
+  },
+  "cases": {
+    "T1 ER (sizes 2-5)": {
+      "nodes": 2000,
+      "edges": 9999,
+      "sizes": [
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "T2 simplicial complex": {
+      "nodes": 2000,
+      "edges": 23951,
+      "sizes": [
+        2,
+        3
+      ]
+    },
+    "T3 3-uniform": {
+      "nodes": 1999,
+      "edges": 6000,
+      "sizes": [
+        3
+      ]
+    },
+    "T4 Chung-Lu": {
+      "nodes": 1986,
+      "edges": 3620,
+      "sizes": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ]
+    }
+  },
+  "rows": [
+    {
+      "case": "T1 ER (sizes 2-5)",
+      "quantity": "degree",
+      "library": "HyperRD",
+      "max_abs_diff": 0.0,
+      "seconds": 6.854097591713071e-05,
+      "note": ""
+    },
+    {
+      "case": "T1 ER (sizes 2-5)",
+      "quantity": "degree",
+      "library": "XGI",
+      "max_abs_diff": 0.0,
+      "seconds": 0.00013816700084134936,
+      "note": ""
+    },
+    {
+      "case": "T1 ER (sizes 2-5)",
+      "quantity": "degree",
+      "library": "Hypergraphx",
+      "max_abs_diff": 0.0,
+      "seconds": 0.0015309579903259873,
+      "note": ""
+    },
+    {
+      "case": "T1 ER (sizes 2-5)",
+      "quantity": "degree",
+      "library": "HyperNetX",
+      "max_abs_diff": 0.0,
+      "seconds": 0.00023662502644583583,
+      "note": ""
+    },
+    {
+      "case": "T1 ER (sizes 2-5)",
+      "quantity": "components",
+      "library": "HyperRD",
+      "max_abs_diff": 0.0,
+      "seconds": 0.0012710420414805412,
+      "note": "1 components"
+    },
+    {
+      "case": "T1 ER (sizes 2-5)",
+      "quantity": "components",
+      "library": "XGI",
+      "max_abs_diff": 0.0,
+      "seconds": 0.012048458971548826,
+      "note": "identical partition"
+    },
+    {
+      "case": "T1 ER (sizes 2-5)",
+      "quantity": "components",
+      "library": "Hypergraphx",
+      "max_abs_diff": 0.0,
+      "seconds": 0.012288582976907492,
+      "note": "identical partition"
+    },
+    {
+      "case": "T1 ER (sizes 2-5)",
+      "quantity": "components",
+      "library": "HyperNetX",
+      "max_abs_diff": 0.0,
+      "seconds": 0.0007365409983322024,
+      "note": "identical partition"
+    },
+    {
+      "case": "T1 ER (sizes 2-5)",
+      "quantity": "adjacency",
+      "library": "HyperRD",
+      "max_abs_diff": 0.0,
+      "seconds": 0.0037905420176684856,
+      "note": ""
+    },
+    {
+      "case": "T1 ER (sizes 2-5)",
+      "quantity": "adjacency",
+      "library": "XGI",
+      "max_abs_diff": 0.0,
+      "seconds": 0.010096791957039386,
+      "note": ""
+    },
+    {
+      "case": "T1 ER (sizes 2-5)",
+      "quantity": "adjacency",
+      "library": "Hypergraphx",
+      "max_abs_diff": 0.0,
+      "seconds": 0.015029000001959503,
+      "note": ""
+    },
+    {
+      "case": "T1 ER (sizes 2-5)",
+      "quantity": "normalized Laplacian",
+      "library": "HyperRD",
+      "max_abs_diff": 0.0,
+      "seconds": 0.00600816699443385,
+      "note": ""
+    },
+    {
+      "case": "T1 ER (sizes 2-5)",
+      "quantity": "normalized Laplacian",
+      "library": "XGI",
+      "max_abs_diff": 2.220446049250313e-16,
+      "seconds": 0.017554457997903228,
+      "note": ""
+    },
+    {
+      "case": "T1 ER (sizes 2-5)",
+      "quantity": "multiorder Laplacian",
+      "library": "HyperRD",
+      "max_abs_diff": 0.0,
+      "seconds": 0.007864208018872887,
+      "note": ""
+    },
+    {
+      "case": "T1 ER (sizes 2-5)",
+      "quantity": "multiorder Laplacian",
+      "library": "XGI",
+      "max_abs_diff": 0.0,
+      "seconds": 0.04178358300123364,
+      "note": ""
+    },
+    {
+      "case": "T1 ER (sizes 2-5)",
+      "quantity": "multiorder Laplacian",
+      "library": "Hypergraphx",
+      "max_abs_diff": 0.0,
+      "seconds": 0.078760834003333,
+      "note": ""
+    },
+    {
+      "case": "T1 ER (sizes 2-5)",
+      "quantity": "clique eigenvector centrality",
+      "library": "HyperRD",
+      "max_abs_diff": 0.0,
+      "seconds": 0.004394124960526824,
+      "note": ""
+    },
+    {
+      "case": "T1 ER (sizes 2-5)",
+      "quantity": "clique eigenvector centrality",
+      "library": "XGI",
+      "max_abs_diff": 1.5178830414797062e-18,
+      "seconds": 0.023565458017401397,
+      "note": ""
+    },
+    {
+      "case": "T1 ER (sizes 2-5)",
+      "quantity": "clique eigenvector centrality",
+      "library": "Hypergraphx",
+      "max_abs_diff": NaN,
+      "seconds": NaN,
+      "note": "requires a uniform hypergraph"
+    },
+    {
+      "case": "T2 simplicial complex",
+      "quantity": "degree",
+      "library": "HyperRD",
+      "max_abs_diff": 0.0,
+      "seconds": 6.137503078207374e-05,
+      "note": ""
+    },
+    {
+      "case": "T2 simplicial complex",
+      "quantity": "degree",
+      "library": "XGI",
+      "max_abs_diff": 0.0,
+      "seconds": 0.00013629201566800475,
+      "note": ""
+    },
+    {
+      "case": "T2 simplicial complex",
+      "quantity": "degree",
+      "library": "Hypergraphx",
+      "max_abs_diff": 0.0,
+      "seconds": 0.0018250409630127251,
+      "note": ""
+    },
+    {
+      "case": "T2 simplicial complex",
+      "quantity": "degree",
+      "library": "HyperNetX",
+      "max_abs_diff": 0.0,
+      "seconds": 0.00022991601144894958,
+      "note": ""
+    },
+    {
+      "case": "T2 simplicial complex",
+      "quantity": "components",
+      "library": "HyperRD",
+      "max_abs_diff": 0.0,
+      "seconds": 0.0014836249756626785,
+      "note": "1 components"
+    },
+    {
+      "case": "T2 simplicial complex",
+      "quantity": "components",
+      "library": "XGI",
+      "max_abs_diff": 0.0,
+      "seconds": 0.009735874948091805,
+      "note": "identical partition"
+    },
+    {
+      "case": "T2 simplicial complex",
+      "quantity": "components",
+      "library": "Hypergraphx",
+      "max_abs_diff": 0.0,
+      "seconds": 0.008664084016345441,
+      "note": "identical partition"
+    },
+    {
+      "case": "T2 simplicial complex",
+      "quantity": "components",
+      "library": "HyperNetX",
+      "max_abs_diff": 0.0,
+      "seconds": 0.000716750044375658,
+      "note": "identical partition"
+    },
+    {
+      "case": "T2 simplicial complex",
+      "quantity": "adjacency",
+      "library": "HyperRD",
+      "max_abs_diff": 0.0,
+      "seconds": 0.0025838339934125543,
+      "note": ""
+    },
+    {
+      "case": "T2 simplicial complex",
+      "quantity": "adjacency",
+      "library": "XGI",
+      "max_abs_diff": 0.0,
+      "seconds": 0.01198824995663017,
+      "note": ""
+    },
+    {
+      "case": "T2 simplicial complex",
+      "quantity": "adjacency",
+      "library": "Hypergraphx",
+      "max_abs_diff": 0.0,
+      "seconds": 0.023264417017344385,
+      "note": ""
+    },
+    {
+      "case": "T2 simplicial complex",
+      "quantity": "normalized Laplacian",
+      "library": "HyperRD",
+      "max_abs_diff": 0.0,
+      "seconds": 0.003355833003297448,
+      "note": ""
+    },
+    {
+      "case": "T2 simplicial complex",
+      "quantity": "normalized Laplacian",
+      "library": "XGI",
+      "max_abs_diff": 6.661338147750939e-16,
+      "seconds": 0.024680416972842067,
+      "note": ""
+    },
+    {
+      "case": "T2 simplicial complex",
+      "quantity": "multiorder Laplacian",
+      "library": "HyperRD",
+      "max_abs_diff": 0.0,
+      "seconds": 0.0056020840420387685,
+      "note": ""
+    },
+    {
+      "case": "T2 simplicial complex",
+      "quantity": "multiorder Laplacian",
+      "library": "XGI",
+      "max_abs_diff": 0.0,
+      "seconds": 0.05106129200430587,
+      "note": ""
+    },
+    {
+      "case": "T2 simplicial complex",
+      "quantity": "multiorder Laplacian",
+      "library": "Hypergraphx",
+      "max_abs_diff": 0.0,
+      "seconds": 0.0978770840447396,
+      "note": ""
+    },
+    {
+      "case": "T2 simplicial complex",
+      "quantity": "clique eigenvector centrality",
+      "library": "HyperRD",
+      "max_abs_diff": 0.0,
+      "seconds": 0.003951792023144662,
+      "note": ""
+    },
+    {
+      "case": "T2 simplicial complex",
+      "quantity": "clique eigenvector centrality",
+      "library": "XGI",
+      "max_abs_diff": 5.532531897889381e-14,
+      "seconds": 0.0221937500173226,
+      "note": ""
+    },
+    {
+      "case": "T2 simplicial complex",
+      "quantity": "clique eigenvector centrality",
+      "library": "Hypergraphx",
+      "max_abs_diff": NaN,
+      "seconds": NaN,
+      "note": "requires a uniform hypergraph"
+    },
+    {
+      "case": "T3 3-uniform",
+      "quantity": "degree",
+      "library": "HyperRD",
+      "max_abs_diff": 0.0,
+      "seconds": 4.833302227780223e-05,
+      "note": ""
+    },
+    {
+      "case": "T3 3-uniform",
+      "quantity": "degree",
+      "library": "XGI",
+      "max_abs_diff": 0.0,
+      "seconds": 0.0001419589971192181,
+      "note": ""
+    },
+    {
+      "case": "T3 3-uniform",
+      "quantity": "degree",
+      "library": "Hypergraphx",
+      "max_abs_diff": 0.0,
+      "seconds": 0.0010875839507207274,
+      "note": ""
+    },
+    {
+      "case": "T3 3-uniform",
+      "quantity": "degree",
+      "library": "HyperNetX",
+      "max_abs_diff": 0.0,
+      "seconds": 0.0002280420158058405,
+      "note": ""
+    },
+    {
+      "case": "T3 3-uniform",
+      "quantity": "components",
+      "library": "HyperRD",
+      "max_abs_diff": 0.0,
+      "seconds": 0.000681959034409374,
+      "note": "1 components"
+    },
+    {
+      "case": "T3 3-uniform",
+      "quantity": "components",
+      "library": "XGI",
+      "max_abs_diff": 0.0,
+      "seconds": 0.005459000007249415,
+      "note": "identical partition"
+    },
+    {
+      "case": "T3 3-uniform",
+      "quantity": "components",
+      "library": "Hypergraphx",
+      "max_abs_diff": 0.0,
+      "seconds": 0.005699541012290865,
+      "note": "identical partition"
+    },
+    {
+      "case": "T3 3-uniform",
+      "quantity": "components",
+      "library": "HyperNetX",
+      "max_abs_diff": 0.0,
+      "seconds": 0.000749250000808388,
+      "note": "identical partition"
+    },
+    {
+      "case": "T3 3-uniform",
+      "quantity": "adjacency",
+      "library": "HyperRD",
+      "max_abs_diff": 0.0,
+      "seconds": 0.0012988749658688903,
+      "note": ""
+    },
+    {
+      "case": "T3 3-uniform",
+      "quantity": "adjacency",
+      "library": "XGI",
+      "max_abs_diff": 0.0,
+      "seconds": 0.004630000039469451,
+      "note": ""
+    },
+    {
+      "case": "T3 3-uniform",
+      "quantity": "adjacency",
+      "library": "Hypergraphx",
+      "max_abs_diff": 0.0,
+      "seconds": 0.007779792009387165,
+      "note": ""
+    },
+    {
+      "case": "T3 3-uniform",
+      "quantity": "normalized Laplacian",
+      "library": "HyperRD",
+      "max_abs_diff": 0.0,
+      "seconds": 0.00290770799620077,
+      "note": ""
+    },
+    {
+      "case": "T3 3-uniform",
+      "quantity": "normalized Laplacian",
+      "library": "XGI",
+      "max_abs_diff": 0.0,
+      "seconds": 0.0087425839737989,
+      "note": ""
+    },
+    {
+      "case": "T3 3-uniform",
+      "quantity": "multiorder Laplacian",
+      "library": "HyperRD",
+      "max_abs_diff": 0.0,
+      "seconds": 0.001815625000745058,
+      "note": ""
+    },
+    {
+      "case": "T3 3-uniform",
+      "quantity": "multiorder Laplacian",
+      "library": "XGI",
+      "max_abs_diff": 0.0,
+      "seconds": 0.014110249991063029,
+      "note": ""
+    },
+    {
+      "case": "T3 3-uniform",
+      "quantity": "multiorder Laplacian",
+      "library": "Hypergraphx",
+      "max_abs_diff": 0.0,
+      "seconds": 0.03463012503925711,
+      "note": ""
+    },
+    {
+      "case": "T3 3-uniform",
+      "quantity": "clique eigenvector centrality",
+      "library": "HyperRD",
+      "max_abs_diff": 0.0,
+      "seconds": 0.0022048749960958958,
+      "note": ""
+    },
+    {
+      "case": "T3 3-uniform",
+      "quantity": "clique eigenvector centrality",
+      "library": "XGI",
+      "max_abs_diff": 5.4855425757338594e-14,
+      "seconds": 0.011178125045262277,
+      "note": ""
+    },
+    {
+      "case": "T3 3-uniform",
+      "quantity": "clique eigenvector centrality",
+      "library": "Hypergraphx",
+      "max_abs_diff": 2.301275405045683e-10,
+      "seconds": 0.01897833403199911,
+      "note": ""
+    },
+    {
+      "case": "T3 3-uniform",
+      "quantity": "H-eigenvector centrality",
+      "library": "HyperRD",
+      "max_abs_diff": 0.0,
+      "seconds": 0.005528417008463293,
+      "note": ""
+    },
+    {
+      "case": "T3 3-uniform",
+      "quantity": "H-eigenvector centrality",
+      "library": "XGI",
+      "max_abs_diff": 2.178632708266237e-13,
+      "seconds": 4.913936291995924,
+      "note": ""
+    },
+    {
+      "case": "T3 3-uniform",
+      "quantity": "H-eigenvector centrality",
+      "library": "Hypergraphx",
+      "max_abs_diff": 8.98232118025366e-12,
+      "seconds": 0.4715909580118023,
+      "note": ""
+    },
+    {
+      "case": "T4 Chung-Lu",
+      "quantity": "degree",
+      "library": "HyperRD",
+      "max_abs_diff": 0.0,
+      "seconds": 4.983402322977781e-05,
+      "note": ""
+    },
+    {
+      "case": "T4 Chung-Lu",
+      "quantity": "degree",
+      "library": "XGI",
+      "max_abs_diff": 0.0,
+      "seconds": 0.00013666599988937378,
+      "note": ""
+    },
+    {
+      "case": "T4 Chung-Lu",
+      "quantity": "degree",
+      "library": "Hypergraphx",
+      "max_abs_diff": 0.0,
+      "seconds": 0.0009982080082409084,
+      "note": ""
+    },
+    {
+      "case": "T4 Chung-Lu",
+      "quantity": "degree",
+      "library": "HyperNetX",
+      "max_abs_diff": 0.0,
+      "seconds": 0.00022970896679908037,
+      "note": ""
+    },
+    {
+      "case": "T4 Chung-Lu",
+      "quantity": "components",
+      "library": "HyperRD",
+      "max_abs_diff": 0.0,
+      "seconds": 0.0006781659903936088,
+      "note": "1 components"
+    },
+    {
+      "case": "T4 Chung-Lu",
+      "quantity": "components",
+      "library": "XGI",
+      "max_abs_diff": 0.0,
+      "seconds": 0.0071442920016124845,
+      "note": "identical partition"
+    },
+    {
+      "case": "T4 Chung-Lu",
+      "quantity": "components",
+      "library": "Hypergraphx",
+      "max_abs_diff": 0.0,
+      "seconds": 0.007402290997561067,
+      "note": "identical partition"
+    },
+    {
+      "case": "T4 Chung-Lu",
+      "quantity": "components",
+      "library": "HyperNetX",
+      "max_abs_diff": 0.0,
+      "seconds": 0.0013191669713705778,
+      "note": "identical partition"
+    },
+    {
+      "case": "T4 Chung-Lu",
+      "quantity": "adjacency",
+      "library": "HyperRD",
+      "max_abs_diff": 0.0,
+      "seconds": 0.002061332983430475,
+      "note": ""
+    },
+    {
+      "case": "T4 Chung-Lu",
+      "quantity": "adjacency",
+      "library": "XGI",
+      "max_abs_diff": 0.0,
+      "seconds": 0.005092292034532875,
+      "note": ""
+    },
+    {
+      "case": "T4 Chung-Lu",
+      "quantity": "adjacency",
+      "library": "Hypergraphx",
+      "max_abs_diff": 0.0,
+      "seconds": 0.0065905419760383666,
+      "note": ""
+    },
+    {
+      "case": "T4 Chung-Lu",
+      "quantity": "normalized Laplacian",
+      "library": "HyperRD",
+      "max_abs_diff": 0.0,
+      "seconds": 0.002196791989263147,
+      "note": ""
+    },
+    {
+      "case": "T4 Chung-Lu",
+      "quantity": "normalized Laplacian",
+      "library": "XGI",
+      "max_abs_diff": 2.220446049250313e-16,
+      "seconds": 0.00827212497824803,
+      "note": ""
+    },
+    {
+      "case": "T4 Chung-Lu",
+      "quantity": "multiorder Laplacian",
+      "library": "HyperRD",
+      "max_abs_diff": 0.0,
+      "seconds": 0.009541541978251189,
+      "note": ""
+    },
+    {
+      "case": "T4 Chung-Lu",
+      "quantity": "multiorder Laplacian",
+      "library": "XGI",
+      "max_abs_diff": 0.0,
+      "seconds": 0.032529457996133715,
+      "note": ""
+    },
+    {
+      "case": "T4 Chung-Lu",
+      "quantity": "multiorder Laplacian",
+      "library": "Hypergraphx",
+      "max_abs_diff": 0.0,
+      "seconds": 0.08612108300440013,
+      "note": ""
+    },
+    {
+      "case": "T4 Chung-Lu",
+      "quantity": "clique eigenvector centrality",
+      "library": "HyperRD",
+      "max_abs_diff": 0.0,
+      "seconds": 0.0027783329715020955,
+      "note": ""
+    },
+    {
+      "case": "T4 Chung-Lu",
+      "quantity": "clique eigenvector centrality",
+      "library": "XGI",
+      "max_abs_diff": 4.8138576458356397e-17,
+      "seconds": 0.013500875036697835,
+      "note": ""
+    },
+    {
+      "case": "T4 Chung-Lu",
+      "quantity": "clique eigenvector centrality",
+      "library": "Hypergraphx",
+      "max_abs_diff": NaN,
+      "seconds": NaN,
+      "note": "requires a uniform hypergraph"
+    }
+  ]
+}
