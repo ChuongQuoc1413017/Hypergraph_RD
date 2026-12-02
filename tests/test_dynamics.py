@@ -226,3 +226,48 @@ def test_schelling_majority_rule():
     assert f.coefficient(0) == 0.25
     with pytest.raises(ValueError):
         hrd.SchellingModel(H, [3, 1], 0.5, rule="median")
+
+
+@pytest.mark.parametrize("n", [1, 2, 7, 1000])
+def test_sum_tree_matches_cumulative_search(n):
+    from HyperRD.dynamics.contagion import _SumTree
+
+    rng = np.random.default_rng(n)
+    rates = rng.random(n) * (rng.random(n) < 0.7)
+    rates[0] = 0.5
+    tree = _SumTree(rates)
+    for _ in range(20):  # random batched updates, including zeros and repeated indices
+        idx = rng.integers(n, size=rng.integers(1, 6))
+        vals = rng.random(idx.size) * (rng.random(idx.size) < 0.8)
+        tree.update(idx, vals)
+        rates[idx] = vals
+        if rates.sum() == 0:
+            rates[0] = 1.0
+            tree.update(np.array([0]), np.array([1.0]))
+        assert tree.total == pytest.approx(rates.sum(), rel=1e-12)
+        cum = np.cumsum(rates)
+        for u in rng.random(50) * rates.sum():
+            j = int(np.searchsorted(cum, u, side="right"))
+            assert tree.sample(u) == min(j, n - 1)
+
+
+def test_gillespie_counts_match_states():
+    H = hrd.generators.uniform(300, 3, 600, seed=2)
+    r = hrd.contagion.sir(H, 0.8, 0.5, initial_infected=0.1, t_max=50, seed=3, record_states=True)
+    for k in (0, r.t.size // 2, r.t.size - 1):
+        st = r.states[k]
+        assert (r.S[k], r.I[k], r.R[k]) == ((st == 0).sum(), (st == 1).sum(), (st == 2).sum())
+
+
+def test_linear_and_tree_selection_give_identical_trajectories(monkeypatch):
+    import HyperRD.dynamics.contagion as C
+
+    H = hrd.generators.uniform(400, 3, 900, seed=1)
+    runs = []
+    for thr in (10**9, 0):  # force the cumulative-sum search, then the sum tree
+        monkeypatch.setattr(C, "TREE_THRESHOLD", thr)
+        runs.append(hrd.contagion.sis(H, {3: 0.4}, 1.0, infection="collective", initial_infected=0.3, t_max=5,
+                                      seed=4))
+    a, b = runs
+    np.testing.assert_array_equal(a.I, b.I)
+    np.testing.assert_allclose(a.t, b.t, rtol=1e-12)

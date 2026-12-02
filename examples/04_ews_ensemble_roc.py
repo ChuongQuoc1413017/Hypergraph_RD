@@ -35,7 +35,7 @@ def run(H, k1, k2, lams, rng):
     prev = []
     for lam in lams:
         beta = {2: lam * MU / k1, 3: LAM_D * MU / k2}
-        r = hrd.simulate_sis(H, beta, MU, infection="collective", method="discrete", t_max=SEG,
+        r = hrd.contagion.sis(H, beta, MU, infection="collective", method="discrete", t_max=SEG,
                              initial_infected=infected, seed=rng)
         prev.extend(r.prevalence[1:].tolist() + [0.0] * (SEG - (r.t.size - 1)))
         infected = [H.nodes[i] for i in np.flatnonzero(r.final_states == 1)]
@@ -51,8 +51,8 @@ def auc(pos, neg):
 
 
 def main():
-    p1, p2 = hrd.rsc_probabilities(N, 20, 6)
-    H = hrd.random_simplicial_complex(N, p1, p2, seed=11)
+    p1, p2 = hrd.generators.simplicial_probabilities(N, 20, 6)
+    H = hrd.generators.simplicial(N, p1, p2, seed=11)
     sizes = H.edge_sizes()
     k1, k2 = 2 * (sizes == 2).sum() / N, 3 * (sizes == 3).sum() / N
     seeds = np.random.SeedSequence(2026).spawn(2 * R)
@@ -63,14 +63,14 @@ def main():
         below = np.flatnonzero(x < 0.05)
         collapse = int(below[0]) if below.size else x.size
         L = int(0.9 * collapse)
-        ews = hrd.early_warning_signals(x[:L], window=0.5, bandwidth=0.1, indicators=IND,
+        ews = hrd.ews.signals(x[:L], window=0.5, bandwidth=0.1, indicators=IND,
                                         n_surrogates=99, seed=int(seeds[i].generate_state(1)[0]))
         lam_c = float(np.repeat(ramp_l, SEG)[collapse - 1]) if collapse < x.size else float("nan")
         out["ramp"].append({"length": L, "collapse_step": collapse, "lambda_at_collapse": lam_c,
                             **{f"tau_{k}": ews.kendall_tau[k] for k in IND},
                             **{f"p_{k}": ews.p_values[k] for k in IND}})
         y = run(H, k1, k2, np.full(N_SEG, 1.1), np.random.default_rng(seeds[R + i]))[:L]
-        ews0 = hrd.early_warning_signals(y, window=0.5, bandwidth=0.1, indicators=IND,
+        ews0 = hrd.ews.signals(y, window=0.5, bandwidth=0.1, indicators=IND,
                                          n_surrogates=99, seed=int(seeds[R + i].generate_state(1)[0]))
         out["control"].append({"length": L, "collapsed": bool((y < 0.05).any()),
                                **{f"tau_{k}": ews0.kendall_tau[k] for k in IND},

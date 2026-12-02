@@ -100,3 +100,54 @@ def test_multilayer_supra_laplacian():
     np.testing.assert_allclose(S.sum(1), 0, atol=1e-12)
     np.testing.assert_allclose(S, S.T)
     assert M.aggregate().num_edges == 2
+
+
+# ---------------------------------------------------------------- namespaced API (hrd.<module>.<function>)
+NAMESPACED = {
+    "generators": {"uniform_erdos_renyi": "erdos_renyi", "uniform_random_hypergraph": "uniform",
+                   "random_hypergraph": "random", "random_simplicial_complex": "simplicial",
+                   "rsc_probabilities": "simplicial_probabilities", "chung_lu_hypergraph": "chung_lu",
+                   "configuration_model": "configuration", "stochastic_block_model": "sbm",
+                   "preferential_attachment_hypergraph": "preferential_attachment"},
+    "linalg": {"incidence_matrix": "incidence", "adjacency_matrix": "adjacency", "laplacian_spectrum": "spectrum"},
+    "algorithms": {"connected_components": "components", "number_connected_components": "n_components",
+                   "largest_connected_component": "largest_component", "s_connected_components": "s_components",
+                   "reduced_hypergraph": "reduced", "clique_expansion": "clique", "star_expansion": "star"},
+    "centrality": {"degree_centrality": "degree", "clique_eigenvector_centrality": "clique_eigenvector",
+                   "h_eigenvector_centrality": "h_eigenvector",
+                   "nonlinear_eigenvector_centrality": "nonlinear_eigenvector"},
+    "walks": {"stationary_distribution": "stationary", "mean_first_passage_times": "mfpt",
+              "simulate_random_walk": "simulate"},
+    "contagion": {"simulate_sis": "sis", "simulate_sir": "sir", "sis_epidemic_threshold": "threshold",
+                  "epidemic_ensemble": "ensemble"},
+    "sync": {"higher_order_kuramoto": "kuramoto", "kuramoto_sweep": "sweep"},
+    "consensus": {"nonlinear_consensus": "nonlinear"},
+    "schelling": {"SchellingModel": "Model"},
+    "ews": {"early_warning_signals": "signals", "rolling_indicators": "rolling"},
+    "info": {"mutual_information": "mi", "lagged_mutual_information": "lagged_mi", "transfer_entropy": "te"},
+}
+
+
+@pytest.mark.parametrize("module", sorted(NAMESPACED))
+def test_namespaced_names_are_the_flat_functions(module):
+    import importlib
+
+    mod = getattr(hrd, module)
+    assert importlib.import_module(f"HyperRD.{module}") is mod
+    for old, new in NAMESPACED[module].items():
+        assert getattr(mod, new) is getattr(hrd, old), (module, new)
+        assert new in mod.__all__
+
+
+def test_node_order_is_insertion_order_independent_of_hash_seed():
+    import os
+    import subprocess
+    import sys
+
+    code = ("import HyperRD as hrd; H = hrd.Hypergraph([['a', 'b', 'c'], ['b', 'd'], ['c', 'd', 'e', 'f']]);"
+            "H.add_edges_from([['z', 'y'], ['x', 'w']]); print(H.nodes)")
+    outs = set()
+    for seed in ("1", "2", "3"):
+        env = {**os.environ, "PYTHONHASHSEED": seed, "PYTHONPATH": os.pathsep.join(sys.path)}
+        outs.add(subprocess.run([sys.executable, "-c", code], env=env, capture_output=True, text=True).stdout)
+    assert outs == {"['a', 'b', 'c', 'd', 'e', 'f', 'z', 'y', 'x', 'w']\n"}

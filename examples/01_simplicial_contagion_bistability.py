@@ -26,7 +26,7 @@ def stationary(H, lam, lam_d, k1, k2, init, seed):
     beta = {2: lam * MU / k1, 3: lam_d * MU / k2}
     vals = []
     for child in np.random.SeedSequence(seed).spawn(RUNS):
-        r = hrd.simulate_sis(H, beta, MU, infection="collective", method="discrete", t_max=T,
+        r = hrd.contagion.sis(H, beta, MU, infection="collective", method="discrete", t_max=T,
                              initial_infected=init, seed=np.random.default_rng(child))
         if r.t[-1] == T:  # quasi-stationary state: average over surviving runs only
             vals.append(r.prevalence[-100:].mean())
@@ -48,8 +48,8 @@ def mean_field(lam, lam_d):
 
 
 def main():
-    p1, p2 = hrd.rsc_probabilities(N, K1, K2)
-    H = hrd.random_simplicial_complex(N, p1, p2, seed=2019)
+    p1, p2 = hrd.generators.simplicial_probabilities(N, K1, K2)
+    H = hrd.generators.simplicial(N, p1, p2, seed=2019)
     sizes = H.edge_sizes()
     k1, k2 = 2 * (sizes == 2).sum() / N, 3 * (sizes == 3).sum() / N
     print(H, f"<k1>={k1:.2f} <kD>={k2:.2f}")

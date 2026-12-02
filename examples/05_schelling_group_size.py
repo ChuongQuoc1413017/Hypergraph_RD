@@ -43,13 +43,13 @@ ROOT = Path(__file__).resolve().parents[1]
 def structures() -> dict[str, hrd.Hypergraph]:
     out = {}
     for k in (2, 3, 4, 6):
-        out[str(k)] = hrd.uniform_random_hypergraph(N, k, D * N // k, seed=31 + k)
-    G = hrd.clique_expansion(out["3"])
+        out[str(k)] = hrd.generators.uniform(N, k, D * N // k, seed=31 + k)
+    G = hrd.algorithms.clique(out["3"])
     P = hrd.Hypergraph()
     P.add_nodes_from(out["3"].nodes)
     P.add_edges_from([tuple(e) for e in G.edges()])
     out["3 -> pairs"] = P
-    G6 = hrd.clique_expansion(out["6"])
+    G6 = hrd.algorithms.clique(out["6"])
     P6 = hrd.Hypergraph()
     P6.add_nodes_from(out["6"].nodes)
     P6.add_edges_from([tuple(e) for e in G6.edges()])
@@ -57,7 +57,7 @@ def structures() -> dict[str, hrd.Hypergraph]:
     return out
 
 
-def pair_homophily(model: hrd.SchellingModel) -> float:
+def pair_homophily(model: hrd.schelling.Model) -> float:
     same = tot = 0
     for e in model._edges:
         lab = model.labels[e]
@@ -76,7 +76,7 @@ def sweep(S, names, rule, entropy, t0):
         H = S[name]
         for tau in TAUS:
             for r in range(R):
-                model = hrd.SchellingModel(H, [GROUP, GROUP], float(tau), seed=np.random.default_rng(next(seeds)),
+                model = hrd.schelling.Model(H, [GROUP, GROUP], float(tau), seed=np.random.default_rng(next(seeds)),
                                            rule=rule)
                 h0 = pair_homophily(model)
                 res = model.run(n_iter=STEPS, record_every=REC)

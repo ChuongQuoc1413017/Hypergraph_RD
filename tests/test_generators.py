@@ -82,3 +82,15 @@ def test_input_validation():
         hrd.configuration_model([1, 1], [3])
     with pytest.raises(ValueError):
         hrd.rsc_probabilities(10, 50, 1)
+
+
+def test_simplicial_accepts_target_degrees():
+    a = hrd.generators.simplicial(300, k1=20, k2=6, seed=3)
+    b = hrd.generators.simplicial(300, *hrd.generators.simplicial_probabilities(300, 20, 6), seed=3)
+    assert sorted(map(sorted, a.edge_list())) == sorted(map(sorted, b.edge_list()))
+    with pytest.raises(ValueError):
+        hrd.generators.simplicial(300, 0.1, 0.01, k1=20, k2=6)
+    with pytest.raises(ValueError):
+        hrd.generators.simplicial(300, k1=20)
+    with pytest.raises(ValueError):
+        hrd.generators.simplicial(300)

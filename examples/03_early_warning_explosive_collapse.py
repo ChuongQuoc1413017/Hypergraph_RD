@@ -32,7 +32,7 @@ def ramp(H, k1, k2, lams, seed):
     prev = []
     for lam in lams:
         beta = {2: lam * MU / k1, 3: LAM_D * MU / k2}
-        r = hrd.simulate_sis(H, beta, MU, infection="collective", method="discrete", t_max=SEG,
+        r = hrd.contagion.sis(H, beta, MU, infection="collective", method="discrete", t_max=SEG,
                              initial_infected=infected, seed=rng)
         prev.extend(r.prevalence[1:].tolist() + [0.0] * (SEG - (r.t.size - 1)))
         infected = [H.nodes[i] for i in np.flatnonzero(r.final_states == 1)]
@@ -43,8 +43,8 @@ def ramp(H, k1, k2, lams, seed):
 
 
 def main():
-    p1, p2 = hrd.rsc_probabilities(N, 20, 6)
-    H = hrd.random_simplicial_complex(N, p1, p2, seed=11)
+    p1, p2 = hrd.generators.simplicial_probabilities(N, 20, 6)
+    H = hrd.generators.simplicial(N, p1, p2, seed=11)
     sizes = H.edge_sizes()
     k1, k2 = 2 * (sizes == 2).sum() / N, 3 * (sizes == 3).sum() / N
     n_seg = 400
@@ -55,10 +55,10 @@ def main():
     collapse = int(np.argmax(x < 0.05))
     print(f"collapse at step {collapse}, lambda = {lam_t[collapse]:.3f}")
     pre = x[: int(0.9 * collapse)]  # analyse only data well before the transition
-    ews = hrd.early_warning_signals(pre, window=0.5, detrending="gaussian", bandwidth=0.1,
+    ews = hrd.ews.signals(pre, window=0.5, detrending="gaussian", bandwidth=0.1,
                                     indicators=("variance", "ac1"), n_surrogates=199, seed=1)
     control = ramp(H, k1, k2, np.full(n_seg, 1.1), seed=6)[: pre.size]
-    ews0 = hrd.early_warning_signals(control, window=0.5, indicators=("variance", "ac1"), n_surrogates=199, seed=2)
+    ews0 = hrd.ews.signals(control, window=0.5, indicators=("variance", "ac1"), n_surrogates=199, seed=2)
     print("ramp   :", {k: (round(v["tau"], 3), round(v["p"], 3)) for k, v in ews.summary().items()})
     print("control:", {k: (round(v["tau"], 3), round(v["p"], 3)) for k, v in ews0.summary().items()})
 
