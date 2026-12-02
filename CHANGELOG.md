@@ -5,6 +5,16 @@
 A ground-up modernization of the library. The 0.1 API remains available.
 
 ### Added
+- Namespaced API `hrd.<module>.<function>` with short names (`hrd.contagion.sis`, `hrd.generators.simplicial`,
+  `hrd.walks.mfpt`, `hrd.ews.signals`, `hrd.info.mi`, ...); module aliases `walks`, `contagion`, `sync`,
+  `consensus`, `schelling`, `ews`, `info`. The long flat names remain as aliases of the same functions.
+- `generators.simplicial(n, k1=..., k2=...)` accepts target mean degrees directly.
+- Gillespie solver: O(log N) event selection with a binary sum tree and incremental compartment counts
+  (previously an O(N) cumulative-sum search per event).
+- Edge-case and exactness test modules (coverage 99%; exact absorption probabilities for the Gillespie solver,
+  brute-force mean-field right-hand sides), `benchmarks/mutation_test.py` (dependency-free mutation testing),
+  `benchmarks/validation_report.py` (measured residuals of the analytical checks) and
+  `benchmarks/bench_agreement.py` (element-wise agreement and runtime against XGI, Hypergraphx, HyperNetX).
 - `Hypergraph` core with sparse (`scipy.sparse`) cached incidence matrices, edge weights, multi-edges,
   node/edge attributes, dual, induced and edge sub-hypergraphs; `DiHypergraph`; `MultilayerHypergraph`
   with supra-Laplacian.
@@ -23,6 +33,11 @@ A ground-up modernization of the library. The 0.1 API remains available.
   surrogate significance tests.
 - `io`: HIF JSON (undirected and directed), edge lists. `convert`: NetworkX, XGI, HyperNetX, Hypergraphx.
 - `pyproject.toml` packaging, test suite (97 tests), CI workflow, reproduction examples, benchmarks.
+
+### Fixed
+- Nodes are registered in the order in which they first appear in the edge lists; previously the order
+  inside a new edge followed `frozenset` iteration, which for string labels depends on the per-process hash
+  seed, so matrix rows could differ between Python sessions.
 
 ### Fixed (0.1 API)
 - `Create_Normal.copy()` crashed (called the constructor without arguments and `int.copy()`).
