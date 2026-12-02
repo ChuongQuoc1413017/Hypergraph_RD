@@ -10,14 +10,14 @@ entropy, and early-warning signals of critical transitions.
 import HyperRD as hrd
 
 # Random simplicial complex of Iacopini et al. (2019): <k1> = 20 links, <kΔ> = 6 triangles per node
-H = hrd.random_simplicial_complex(1000, *hrd.rsc_probabilities(1000, k1=20, k2=6), seed=1)
+H = hrd.generators.simplicial(1000, k1=20, k2=6, seed=1)
 
 # Simplicial SIS contagion: pairwise + collective triadic infection
-res = hrd.simulate_sis(H, beta={2: 0.002, 3: 0.02}, mu=0.05, infection="collective",
-                       method="discrete", initial_infected=0.4, t_max=500, seed=1)
+res = hrd.contagion.sis(H, beta={2: 0.002, 3: 0.02}, mu=0.05, infection="collective",
+                        method="discrete", initial_infected=0.4, t_max=500, seed=1)
 
 # Critical-slowing-down indicators with surrogate significance tests
-ews = hrd.early_warning_signals(res.prevalence, n_surrogates=199, seed=1)
+ews = hrd.ews.signals(res.prevalence, n_surrogates=199, seed=1)
 print(ews.summary())
 ```
 
@@ -49,7 +49,7 @@ are exactly reproducible.
 
 ## Validation and reproducibility
 
-`tests/` (97 tests, 91% line coverage) checks the library against analytical results and published findings:
+`tests/` (177 tests, 99% line coverage) checks the library against analytical results and published findings:
 
 * Laplacian null spaces, spectra and row sums; Zhou-walk stationary distribution `π ∝ d`;
   mean first-passage times on complete hypergraphs; clustering and components versus NetworkX.
